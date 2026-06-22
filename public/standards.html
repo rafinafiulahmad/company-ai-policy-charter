@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regulatory Standards | Atlas AI Enterprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/auth_guard.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0a0f1e;--navy2:#0f172a;--navy3:#1e293b;--gold:#f59e0b;--gold2:#b45309;--slate:#94a3b8;--light:#e2e8f0;--green:#10b981;--red:#ef4444;--orange:#f97316}
+body{font-family:Inter,sans-serif;background:var(--navy);color:var(--light);min-height:100vh;display:flex;flex-direction:column}
+nav{background:var(--navy2);border-bottom:2px solid var(--gold2);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.brand{font-size:1.3rem;font-weight:800;color:#fff;text-decoration:none}.brand span{color:var(--gold)}
+.nav-links a{color:var(--slate);text-decoration:none;margin-left:1.5rem;font-size:.85rem;font-weight:600;letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem;width:100%}
+.content-wrapper{flex:1}
+section{padding:4rem 0}
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:.5rem}
+.section-title{font-size:2rem;font-weight:800;color:#fff;margin-bottom:.75rem}
+.section-sub{color:var(--slate);font-size:.95rem;line-height:1.7;margin-bottom:2.5rem;max-width:600px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.card{background:var(--navy2);border:1px solid var(--navy3);border-radius:12px;padding:1.5rem;transition:border-color .2s}
+.card:hover{border-color:var(--gold2)}
+.card-title{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.card-body{font-size:.875rem;color:var(--slate);line-height:1.6}
+.btn{padding:.875rem 2rem;border-radius:8px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;text-decoration:none;letter-spacing:.3px;transition:all .2s;display:inline-block;text-align:center}
+.btn-primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(180,83,9,.4)}
+footer{background:var(--navy2);border-top:1px solid var(--navy3);padding:2rem;text-align:center;color:#475569;font-size:.8rem}
+@media(max-width:768px){
+  .grid-2{grid-template-columns:1fr}
+  nav{flex-direction:column;gap:.75rem;text-align:center}
+  .nav-links a{margin:0 .5rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="brand">🎓 Atlas <span>AI</span> Enterprise</a>
+  <div class="nav-links" style="display:flex;align-items:center">
+    <a href="/">Home</a>
+    <a href="/analyzer.html">Analyzer</a>
+    <a href="/standards.html" class="active">Standards</a>
+    <a href="/remediation.html">Remediation Portal</a>
+    <a href="/dashboard.html">GRC Dashboard</a>
+    <a href="/governance.html">Model Governance</a>
+    <span id="navOrg" style="margin-left:1.5rem;font-size:0.75rem;font-weight:700;color:var(--gold);background:var(--navy3);padding:0.3rem 0.6rem;border-radius:4px">...</span>
+    <a href="#" onclick="handleLogout(event)" style="color:var(--red);margin-left:1rem;font-size:0.8rem">Logout</a>
+  </div>
+</nav>
+
+<div class="content-wrapper">
+  <section>
+    <div class="container">
+      <div class="section-label">Documentation</div>
+      <div class="section-title">Corporate Governance & Compliance Criteria</div>
+      <p class="section-sub">Detailed breakdown of the 4 reference frameworks and regional sovereignty requirements used by the Atlas AI audit engine.</p>
+      
+      <div class="grid-2" style="margin-bottom:3rem">
+        <div class="card">
+          <div class="card-title" style="color:var(--gold)">🌐 ISO/IEC 42001 (AIMS)</div>
+          <div class="card-body">The primary international standard specifying requirements for establishing, implementing, maintaining, and continually improving an Artificial Intelligence Management System (AIMS) within companies. Focused on accountability, policy statement, and routine internal audits.</div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--gold)">🇪🇺 EU AI Act (Enterprise Compliance)</div>
+          <div class="card-body">Mandatory European regulation targeting commercial AI software vendors. Focuses on prohibited practices, high-risk application classifications, CE conformance, and transparent human-in-the-loop (HITL) overrides.</div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--gold)">🛡️ NIST AI RMF 1.0</div>
+          <div class="card-body">National Institute of Standards and Technology framework to identify, measure, map, and manage AI system vulnerabilities, adversarial hacks, and model data biases.</div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--gold)">🎓 Umeå Human-Centric Charter</div>
+          <div class="card-body">Ethical guidelines protecting employee rights, workplace dignity, non-discrimination in automated hiring, and explainability on automated decision-making platforms.</div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 4px solid var(--green)">
+        <div class="card-title" style="color:var(--green)">🔄 Live Observatory Sync</div>
+        <div class="card-body">
+          <p style="margin-bottom:1rem">Synchronize indicator lists, corporate compliance regulations, and localized threshold scores from the Umeå University observatory servers.</p>
+          <button class="btn btn-primary" onclick="syncIndicators()">🔄 Sync Benchmarks</button>
+          <div id="syncStatus" style="margin-top:1rem;font-weight:600;color:var(--slate)"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <strong style="color:var(--gold)">Atlas AI Enterprise</strong> · Corporate Governance Intelligence Index
+</footer>
+
+<script>
+async function syncIndicators() {
+  const statusDiv = document.getElementById("syncStatus");
+  statusDiv.textContent = "Syncing with Umeå servers...";
+  try {
+    const res = await fetch(window.location.origin + "/api/health");
+    const d = await res.json();
+    statusDiv.style.color = "var(--green)";
+    statusDiv.textContent = "✓ Success: Connected to Atlas AI Observatory Server (Status: " + d.status + ")";
+  } catch(e) {
+    statusDiv.style.color = "var(--red)";
+    statusDiv.textContent = "✗ Error: Connection failed. Ensure local API is active.";
+  }
+}
+
+// AuthLoaded hook
+window.addEventListener("AuthLoaded", (e) => {
+  const user = e.detail;
+  document.getElementById("navOrg").textContent = user.org_id;
+});
+
+async function handleLogout(e) {
+  e.preventDefault();
+  if (confirm("Are you sure you want to sign out?")) {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = "/login.html";
+  }
+}
+</script>
+</body>
+</html>

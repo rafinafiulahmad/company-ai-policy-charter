@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Methodology & Alignment Framework - Global AI Charter{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-20 bg-blue-900 border-b border-blue-950">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+        <span class="text-xs font-bold tracking-widest text-blue-300 uppercase">Scientific Architecture</span>
+        <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white mt-3">
+            GRC Scoring Methodology
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-blue-100 leading-relaxed">
+            A comprehensive overview of how our platform translates complex global regulatory requirements into quantitative risk scoring metrics.
+        </p>
+    </div>
+</section>
+
+<!-- Methodology Detail (White Background) -->
+<section class="py-16 bg-slate-50 text-slate-850">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Intro card from Atlas AI Institute -->
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col md:flex-row gap-8 items-center">
+            <div class="h-16 w-16 rounded-2xl bg-blue-900 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+                <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7v2h20V7L12 2zm0 2.44l6.12 3.06H5.88L12 4.44zM4 11v8h3v-8H4zm5 0v8h3v-8H9zm5 0v8h3v-8h-3zm5 0v8h3v-8h-3zM2 20v2h20v-2H2z"/>
+                </svg>
+            </div>
+            <div class="space-y-2 text-left">
+                <h3 class="font-display text-xl font-bold text-slate-900">Atlas AI Institute Engineering</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    This platform, the heuristic scanning models, and the risk engine weightings were developed and validated by the engineers and policy research teams at the <strong>Atlas AI Institute</strong>.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3-Pillar Framework Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-left space-y-3">
+                <div class="text-blue-600 text-2xl font-bold">01</div>
+                <h4 class="font-display text-base font-bold text-slate-900">NIST AI RMF 1.0</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Evaluates policies across Govern, Map, Measure, and Manage core functions. Focuses on system bounds, metrics, and threat remediation.
+                </p>
+            </div>
+            
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-left space-y-3">
+                <div class="text-indigo-650 text-2xl font-bold">02</div>
+                <h4 class="font-display text-base font-bold text-slate-900">EU AI Act / DPDP</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Gages compliance with mandatory high-risk declarations, explainability model cards, and human-in-the-loop override systems.
+                </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-left space-y-3">
+                <div class="text-purple-600 text-2xl font-bold">03</div>
+                <h4 class="font-display text-base font-bold text-slate-900">Human-Centric AI</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Maps oversight bounds, inclusivity, and user well-being as defined by the Umeå guidelines to prevent algorithmic exploitation.
+                </p>
+            </div>
+        </div>
+
+        <!-- Scoring Architecture Detail -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-8 text-left space-y-6 shadow-sm">
+            <h3 class="font-display text-xl font-bold text-slate-900 border-b border-slate-100 pb-4">Quantitative Scoring Algorithm</h3>
+            
+            <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+                <p>
+                    Our core scanning engine uses a multi-dimensional risk matrix mapping keyword arrays, context tokens, and semantic patterns against the frameworks' mandates. The system assigns a base weight to each pillar:
+                </p>
+                <ul class="list-disc pl-5 space-y-2 text-xs">
+                    <li><strong>Govern & Policies (30% weight)</strong>: Assesses whether the organization has assigned roles, oversight boards, and explicit liability guidelines.</li>
+                    <li><strong>Transparency & Disclosures (25% weight)</strong>: Analyzes model card availability, patient notifications, and technical specifications sharing.</li>
+                    <li><strong>Oversight & Interventions (25% weight)</strong>: Evaluates human-in-the-loop triggers, override dashboards, and incident reporting mechanisms.</li>
+                    <li><strong>Adversarial Defenses & Red Teaming (20% weight)</strong>: Scores automated validation routines, prompt injection mitigation, and pen-testing logs.</li>
+                </ul>
+                <p>
+                    The overall score is a weighted harmonic mean calculated from these individual sub-scores, calibrated dynamically based on the company's specified industry sector.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

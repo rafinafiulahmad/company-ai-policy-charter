@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRC Executive Dashboard | Atlas AI Enterprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/auth_guard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0a0f1e;--navy2:#0f172a;--navy3:#1e293b;--gold:#f59e0b;--gold2:#b45309;--slate:#94a3b8;--light:#e2e8f0;--green:#10b981;--red:#ef4444;--orange:#f97316}
+body{font-family:Inter,sans-serif;background:var(--navy);color:var(--light);min-height:100vh;display:flex;flex-direction:column}
+nav{background:var(--navy2);border-bottom:2px solid var(--gold2);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.brand{font-size:1.3rem;font-weight:800;color:#fff;text-decoration:none}.brand span{color:var(--gold)}
+.nav-links a{color:var(--slate);text-decoration:none;margin-left:1.5rem;font-size:.85rem;font-weight:600;letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.container{max-width:1400px;margin:0 auto;padding:2rem 1.5rem;width:100%}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:2rem}
+.card{background:var(--navy2);border:1px solid var(--navy3);border-radius:12px;padding:1.5rem;position:relative;overflow:hidden}
+.card-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--slate);margin-bottom:.5rem}
+.card-value{font-size:2.25rem;font-weight:900;color:#fff;line-height:1.2}
+.card-status{font-size:.8rem;font-weight:600;margin-top:.5rem;display:flex;align-items:center;gap:.3rem}
+.grid-2-3{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.grid-1-2{display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;margin-bottom:2rem}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.section-title{font-size:1.25rem;font-weight:800;color:#fff}
+.tab-row{display:flex;gap:.5rem;margin-bottom:1rem;border-bottom:1px solid var(--navy3);padding-bottom:.5rem}
+.tab-btn{background:transparent;border:none;color:var(--slate);padding:.5rem 1rem;font-size:.8rem;font-weight:600;cursor:pointer;border-radius:6px;transition:all .2s}
+.tab-btn.active{background:var(--navy3);color:var(--gold)}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:left}
+th{background:var(--navy3);color:#fff;padding:.75rem 1rem;font-weight:700}
+td{padding:.75rem 1rem;border-bottom:1px solid var(--navy3);color:var(--light)}
+tr:hover td{background:rgba(255,255,255,.02)}
+.badge{display:inline-block;padding:.2rem .5rem;border-radius:4px;font-size:.7rem;font-weight:700;text-transform:uppercase}
+.badge-success{background:#064e3b;color:#34d399}
+.badge-warning{background:#451a03;color:var(--gold)}
+.badge-danger{background:#450a0a;color:#f87171}
+.heat-matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:250px;margin:0 auto}
+.heat-cell{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.8);cursor:default}
+.heat-1{background:#064e3b}
+.heat-2{background:#14532d}
+.heat-3{background:#7c2d12}
+.heat-4{background:#9a3412}
+.heat-5{background:#7f1d1d}
+.heat-cell.active{outline:3px solid #fff;box-shadow:0 0 12px rgba(255,255,255,.8);transform:scale(1.05);z-index:2}
+.timeline{position:relative;padding-left:1.5rem;border-left:2px solid var(--navy3)}
+.timeline-item{position:relative;margin-bottom:1.5rem}
+.timeline-item::before{content:"";position:absolute;left:-1.9rem;top:4px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--navy)}
+.timeline-time{font-size:.75rem;color:var(--slate);margin-bottom:.2rem}
+.timeline-title{font-size:.875rem;font-weight:700;color:#fff}
+.timeline-desc{font-size:.8rem;color:var(--slate)}
+.upload-zone{border:2px dashed var(--navy3);border-radius:8px;padding:2rem;text-align:center;cursor:pointer;transition:border-color .2s}
+.upload-zone:hover{border-color:var(--gold)}
+.form-control{width:100%;background:var(--navy);border:1px solid var(--navy3);color:var(--light);padding:.5rem .75rem;border-radius:6px;font-size:.85rem;margin-bottom:.75rem}
+.btn{padding:.6rem 1.2rem;border-radius:6px;font-weight:700;font-size:.8rem;cursor:pointer;border:none;transition:all .2s}
+.btn-primary{background:var(--gold);color:#fff}
+.btn-primary:hover{background:var(--gold2)}
+footer{background:var(--navy2);border-top:1px solid var(--navy3);padding:2rem;text-align:center;color:#475569;font-size:.8rem;margin-top:auto}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="brand">🎓 Atlas <span>AI</span> Enterprise</a>
+  <div class="nav-links" style="display:flex;align-items:center">
+    <a href="/">Home</a>
+    <a href="/analyzer.html">Analyzer</a>
+    <a href="/standards.html">Standards</a>
+    <a href="/remediation.html">Remediation Portal</a>
+    <a href="/dashboard.html" class="active">GRC Dashboard</a>
+    <a href="/governance.html">Model Governance</a>
+    <span id="navOrg" style="display:none;margin-left:1.5rem;font-size:0.75rem;font-weight:700;color:var(--gold);background:var(--navy3);padding:0.3rem 0.6rem;border-radius:4px">...</span>
+    <a id="navLogout" href="#" onclick="handleLogout(event)" style="display:none;color:var(--red);margin-left:1rem;font-size:0.8rem">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- MODULE 6: Executive Dashboard Summary Widget Cards -->
+  <div class="dashboard-grid">
+    <div class="card">
+      <div class="card-title">Compliance Index</div>
+      <div class="card-value" id="valCompliance">--%</div>
+      <div class="card-status" id="statusCompliance"><span style="color:var(--slate)">No audit loaded</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Enterprise Risk Rating</div>
+      <div class="card-value" id="valRisk">--</div>
+      <div class="card-status" id="statusRisk"><span style="color:var(--slate)">No audit loaded</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Regulatory Readiness</div>
+      <div class="card-value" id="valReadiness">--</div>
+      <div class="card-status" id="statusReadiness"><span style="color:var(--slate)">No audit loaded</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Evidence Vault Coverage</div>
+      <div class="card-value" id="valEvidence">0 Docs</div>
+      <div class="card-status" id="statusEvidence"><span style="color:var(--green)">✓ Secure Integrity Hashing</span></div>
+    </div>
+  </div>
+
+
+  <!-- MODULE 6 & 7: Interactive Chart Widgets -->
+  <div class="grid-2-3" style="grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+    <!-- Regulatory Readiness Index Radar -->
+    <div class="card" style="min-height: 380px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="card-title">Module 7: Regulatory Readiness Pillars</div>
+      <div style="position: relative; width: 100%; height: 300px; display: flex; justify-content: center; align-items: center;">
+        <canvas id="readinessRadarChart"></canvas>
+      </div>
+    </div>
+    
+    <!-- Compliance & Risk Trends -->
+    <div class="card" style="min-height: 380px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="card-title">Module 4: GRC Historical Trends (Compliance vs Risk)</div>
+      <div style="position: relative; width: 100%; height: 300px; display: flex; justify-content: center; align-items: center;">
+        <canvas id="trendsLineChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2-3">
+    <!-- MODULE 2: Framework Control Compliance Status Explorer -->
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">Automated Framework Coverage Registry</div>
+      </div>
+      <div class="tab-row" id="frameworkTabs">
+        <button class="tab-btn active" onclick="switchFramework('ISO/IEC 42001')">ISO/IEC 42001</button>
+        <button class="tab-btn" onclick="switchFramework('NIST AI RMF')">NIST AI RMF</button>
+        <button class="tab-btn" onclick="switchFramework('EU AI Act')">EU AI Act</button>
+        <button class="tab-btn" onclick="switchFramework('OECD AI Principles')">OECD AI Principles</button>
+      </div>
+      <div class="table-wrap">
+        <table id="controlsTable">
+          <thead>
+            <tr>
+              <th style="width:100px">Control ID</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th style="width:120px">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4" style="text-align:center;color:var(--slate)">Run a policy audit first to display compliance checks.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MODULE 1: Interactive Risk Matrix Heatmap -->
+    <div class="card" style="text-align:center">
+      <div class="section-title" style="margin-bottom:1.5rem">Algorithmic Risk Scorecard Matrix</div>
+      <div class="heat-matrix" id="heatMatrix">
+        <!-- 5x5 Likelihood vs Impact Matrix -->
+        <div class="heat-cell heat-5" data-coord="5,5">5,5</div>
+        <div class="heat-cell heat-4" data-coord="4,5">4,5</div>
+        <div class="heat-cell heat-4" data-coord="3,5">3,5</div>
+        <div class="heat-cell heat-3" data-coord="2,5">2,5</div>
+        <div class="heat-cell heat-3" data-coord="1,5">1,5</div>
+
+        <div class="heat-cell heat-4" data-coord="5,4">5,4</div>
+        <div class="heat-cell heat-4" data-coord="4,4">4,4</div>
+        <div class="heat-cell heat-3" data-coord="3,4">3,4</div>
+        <div class="heat-cell heat-3" data-coord="2,4">2,4</div>
+        <div class="heat-cell heat-2" data-coord="1,4">1,4</div>
+
+        <div class="heat-cell heat-4" data-coord="5,3">5,3</div>
+        <div class="heat-cell heat-3" data-coord="4,3">4,3</div>
+        <div class="heat-cell heat-3" data-coord="3,3">3,3</div>
+        <div class="heat-cell heat-2" data-coord="2,3">2,3</div>
+        <div class="heat-cell heat-2" data-coord="1,3">1,3</div>
+
+        <div class="heat-cell heat-3" data-coord="5,2">5,2</div>
+        <div class="heat-cell heat-3" data-coord="4,2">4,2</div>
+        <div class="heat-cell heat-2" data-coord="3,2">3,2</div>
+        <div class="heat-cell heat-2" data-coord="2,2">2,2</div>
+        <div class="heat-cell heat-1" data-coord="1,2">1,2</div>
+
+        <div class="heat-cell heat-3" data-coord="5,1">5,1</div>
+        <div class="heat-cell heat-2" data-coord="4,1">4,1</div>
+        <div class="heat-cell heat-2" data-coord="3,1">3,1</div>
+        <div class="heat-cell heat-1" data-coord="2,1">2,1</div>
+        <div class="heat-cell heat-1" data-coord="1,1">1,1</div>
+      </div>
+      <div style="margin-top:1.25rem;font-size:.75rem;color:var(--slate)">
+        Vertical: <strong>Impact (1-5)</strong> · Horizontal: <strong>Likelihood (1-5)</strong>
+      </div>
+      <div id="riskExplanation" style="margin-top:1rem;font-size:.8rem;color:var(--gold)"></div>
+    </div>
+  </div>
+
+  <div class="grid-1-2">
+    <!-- MODULE 4: Versioned Audit History Timeline -->
+    <div class="card">
+      <div class="section-title" style="margin-bottom:1.5rem">Versioned Audit History Registry</div>
+      <div class="timeline" id="timelineRegistry">
+        <div style="color:var(--slate);font-size:.85rem">No history loaded. Run multiple audits to see progress history.</div>
+      </div>
+    </div>
+
+    <!-- MODULE 3: Remediation Recommendation Roadmap -->
+    <div class="card">
+      <div class="section-title" style="margin-bottom:1.5rem">GRC Remediation roadmap Planner</div>
+      <div class="table-wrap">
+        <table id="remediationTable">
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Risk Severity</th>
+              <th>Recommended Corrective Action</th>
+              <th>Compliance Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4" style="text-align:center;color:var(--slate)">Run an audit to generate remediation roadmap steps.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2-3">
+    <!-- MODULE 5: Secure Evidence Repository Vault -->
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">🔒 Secure Evidence Repository Vault</div>
+      </div>
+      <div class="grid-2-3" style="grid-template-columns:1fr 2fr;gap:1.5rem">
+        <div>
+          <form id="evidenceForm" onsubmit="uploadEvidence(event)">
+            <label style="font-size:.75rem;font-weight:600;color:var(--slate)">Document Category</label>
+            <select class="form-control" id="eviCategory">
+              <option>Governance Record</option>
+              <option>Impact Assessment</option>
+              <option>Verification Log</option>
+              <option>Training Policy File</option>
+            </select>
+            <label style="font-size:.75rem;font-weight:600;color:var(--slate)">Link to Control ID</label>
+            <input class="form-control" id="eviControl" value="A.5" placeholder="e.g. A.5">
+            
+            <div class="upload-zone" onclick="document.getElementById('eviFile').click()">
+              <span style="font-size:1.5rem">📄</span><br/>
+              <span style="font-size:.8rem;font-weight:600">Choose Evidence File</span>
+              <input type="file" id="eviFile" style="display:none" required>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;margin-top:1rem">⚡ Vault Document</button>
+          </form>
+        </div>
+        <div>
+          <div class="table-wrap">
+            <table id="evidenceTable">
+              <thead>
+                <tr>
+                  <th>Filename</th>
+                  <th>Category</th>
+                  <th>Control Link</th>
+                  <th>Integrity HASH (SHA-256)</th>
+                  <th>Validation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5" style="text-align:center;color:var(--slate)">Loading secured vault files...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 8: System Security Audit Trail Logs -->
+    <div class="card">
+      <div class="section-title" style="margin-bottom:1.5rem">🔒 Immutable Security Access Logs (ISO 27001)</div>
+      <div class="table-wrap" style="max-height:300px;overflow-y:auto">
+        <table id="logsTable">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>User</th>
+              <th>Action</th>
+              <th>IP Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4" style="text-align:center;color:var(--slate)">Loading security logs...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong style="color:var(--gold)">Atlas AI Enterprise</strong> · Corporate Governance Intelligence Index
+</footer>
+
+<script>
+const API = window.location.origin + "/api";
+let currentAudit = null;
+let readinessChartInstance = null;
+let trendsChartInstance = null;
+
+// Initialize GRC Dashboard
+window.addEventListener("DOMContentLoaded", () => {
+  const last = localStorage.getItem("lastAudit");
+  if(last) {
+    currentAudit = JSON.parse(last);
+    populateDashboard(currentAudit);
+  }
+  loadEvidence();
+  loadLogs();
+});
+
+// Load tenant profile once verified by auth guard
+window.addEventListener("AuthLoaded", (e) => {
+  const user = e.detail;
+  if (user) {
+    document.getElementById("navOrg").textContent = user.org_id;
+    document.getElementById("navOrg").style.display = "inline-block";
+    document.getElementById("navLogout").style.display = "inline-block";
+    loadHistory(user.org_id);
+    loadEvidence();
+    loadLogs();
+  } else {
+    // Guest mode — load pages with graceful 401 placeholders
+    loadHistory(null);
+    loadEvidence();
+    loadLogs();
+  }
+});
+
+async function handleLogout(e) {
+  e.preventDefault();
+  if (confirm("Are you sure you want to sign out?")) {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = "/login.html";
+  }
+}
+
+function updateReadinessRadar(ready) {
+  const ctx = document.getElementById('readinessRadarChart').getContext('2d');
+  
+  const data = {
+    labels: ['Governance', 'Risk Management', 'Transparency', 'Human Oversight', 'Documentation'],
+    datasets: [{
+      label: 'Readiness Level (%)',
+      data: [
+        ready.governance_score || 0,
+        ready.risk_management_score || 0,
+        ready.transparency_score || 0,
+        ready.human_oversight_score || 0,
+        ready.documentation_score || 0
+      ],
+      fill: true,
+      backgroundColor: 'rgba(245, 158, 11, 0.2)',
+      borderColor: '#f59e0b',
+      pointBackgroundColor: '#f59e0b',
+      pointBorderColor: '#fff',
+      pointHoverBackgroundColor: '#fff',
+      pointHoverBorderColor: '#f59e0b'
+    }]
+  };
+
+  if (readinessChartInstance) {
+    readinessChartInstance.data = data;
+    readinessChartInstance.update();
+  } else {
+    readinessChartInstance = new Chart(ctx, {
+      type: 'radar',
+      data: data,
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          r: {
+            angleLines: { color: '#1e293b' },
+            grid: { color: '#1e293b' },
+            pointLabels: { color: '#94a3b8', font: { family: 'Inter', size: 9 } },
+            ticks: { display: false, max: 100, min: 0 }
+          }
+        }
+      }
+    });
+  }
+}
+
+function updateTrendsChart(history) {
+  const ctx = document.getElementById('trendsLineChart').getContext('2d');
+  const sorted = [...history].sort((a,b) => new Date(a.timestamp) - new Date(b.timestamp));
+  const labels = sorted.map((h, i) => `V${i+1}`);
+  const compScores = sorted.map(h => h.compliance_score);
+  const riskScores = sorted.map(h => h.risk_score);
+  
+  const data = {
+    labels: labels.length ? labels : ['V1'],
+    datasets: [
+      {
+        label: 'Compliance Index',
+        data: compScores.length ? compScores : [0],
+        borderColor: '#10b981',
+        backgroundColor: '#10b981',
+        tension: 0.3
+      },
+      {
+        label: 'Risk Score',
+        data: riskScores.length ? riskScores : [0],
+        borderColor: '#ef4444',
+        backgroundColor: '#ef4444',
+        tension: 0.3
+      }
+    ]
+  };
+  
+  if (trendsChartInstance) {
+    trendsChartInstance.data = data;
+    trendsChartInstance.update();
+  } else {
+    trendsChartInstance = new Chart(ctx, {
+      type: 'line',
+      data: data,
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: '#94a3b8', font: { family: 'Inter', size: 10 } }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: '#1e293b' },
+            ticks: { color: '#94a3b8' }
+          },
+          y: {
+            grid: { color: '#1e293b' },
+            ticks: { color: '#94a3b8' },
+            min: 0,
+            max: 100
+          }
+        }
+      }
+    });
+  }
+}
+
+function populateDashboard(d) {
+  // Compliance Score
+  document.getElementById("valCompliance").textContent = Math.round(d.score) + "%";
+  document.getElementById("statusCompliance").innerHTML = d.score >= 80 
+    ? `<span style="color:var(--green)">✓ High GRC Coverage</span>` 
+    : `<span style="color:var(--orange)">⚠️ Gaps Outstanding</span>`;
+
+  // Risk Matrix
+  const risk = d.risk_matrix;
+  document.getElementById("valRisk").textContent = risk.classification;
+  document.getElementById("valRisk").style.color = risk.score >= 80 ? "var(--red)" : risk.score >= 60 ? "var(--orange)" : "var(--green)";
+  document.getElementById("statusRisk").innerHTML = `<span style="color:var(--slate)">Risk Score: ${risk.score}/100</span>`;
+  document.getElementById("riskExplanation").innerHTML = `<strong>Vulnerability Reason:</strong> ${risk.explanation}`;
+
+  // Reset heatmap coordinates
+  document.querySelectorAll(".heat-cell").forEach(cell => cell.classList.remove("active"));
+  const activeCell = document.querySelector(`.heat-cell[data-coord="${risk.heatmap.likelihood},${risk.heatmap.impact}"]`);
+  if(activeCell) activeCell.classList.add("active");
+
+  // Regulatory Readiness
+  const ready = d.regulatory_readiness;
+  document.getElementById("valReadiness").textContent = ready.index + "%";
+  document.getElementById("statusReadiness").innerHTML = `<span style="color:var(--gold)">Category: ${ready.classification}</span>`;
+  updateReadinessRadar(ready);
+
+  // Populate Framework Controls Table
+  switchFramework('ISO/IEC 42001');
+
+  // Populate Remediation Planner
+  const remTable = document.getElementById("reremediationTable") || document.getElementById("remediationTable");
+  const remBody = remTable.querySelector("tbody");
+  if(d.remediation_roadmap && d.remediation_roadmap.length) {
+    remBody.innerHTML = d.remediation_roadmap.map(r => {
+      const badge = r.priority === "Critical" ? "badge-danger" : r.priority === "High" ? "badge-warning" : "badge-success";
+      return `<tr>
+        <td><strong>${r.issue}</strong></td>
+        <td><span class="badge ${badge}">${r.priority}</span></td>
+        <td>${r.recommended_action}</td>
+        <td style="color:var(--gold)">${r.estimated_impact}</td>
+      </tr>`;
+    }).join("");
+  } else {
+    remBody.innerHTML = `<tr><td colspan="4" style="color:var(--green);text-align:center;font-weight:700">✓ No outstanding remediation actions. Enterprise is fully compliant.</td></tr>`;
+  }
+}
+
+function switchFramework(fw) {
+  if(!currentAudit) return;
+  document.querySelectorAll("#frameworkTabs .tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.textContent === fw);
+  });
+
+  const controls = currentAudit.compliance_gap_analysis.framework_controls.filter(c => c.framework === fw);
+  const tbody = document.getElementById("controlsTable").querySelector("tbody");
+  
+  if(controls.length) {
+    tbody.innerHTML = controls.map(c => {
+      const badge = c.status.includes("✓") ? "badge-success" : c.status.includes("⚠") ? "badge-warning" : "badge-danger";
+      return `<tr>
+        <td><strong>${c.control_id}</strong></td>
+        <td>${c.name}</td>
+        <td>${c.description}</td>
+        <td><span class="badge ${badge}">${c.status}</span></td>
+      </tr>`;
+    }).join("");
+  } else {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--slate)">No controls found for ${fw}.</td></tr>`;
+  }
+}
+
+async function loadHistory(orgId) {
+  try {
+    const res = await fetch(`${API}/audits/history`);
+    if (res.status === 401) {
+      document.getElementById("timelineRegistry").innerHTML = `<div style="color:var(--gold);font-size:.85rem;padding:0.5rem">🔐 Log in to view GRC Audit Timeline.</div>`;
+      updateTrendsChart([]);
+      return;
+    }
+    const d = await res.json();
+    const timeline = document.getElementById("timelineRegistry");
+    if(d.history && d.history.length) {
+      timeline.innerHTML = d.history.map((h, i) => `
+        <div class="timeline-item">
+          <div class="timeline-time">${new Date(h.timestamp).toLocaleString()}</div>
+          <div class="timeline-title">Audit Reference: V${d.history.length - i} (ID: ${h.audit_id})</div>
+          <div class="timeline-desc">
+            Framework: <strong>${h.framework}</strong><br/>
+            Compliance Index: <strong style="color:var(--green)">${h.compliance_score}%</strong> | Risk Class: <strong style="color:var(--red)">${h.risk_score}/100</strong>
+          </div>
+        </div>
+      `).join("");
+      updateTrendsChart(d.history);
+    } else {
+      timeline.innerHTML = `<div style="color:var(--slate);font-size:.85rem">No timeline entries found.</div>`;
+      updateTrendsChart([]);
+    }
+  } catch(e) {
+    console.error("Error loading history: ", e);
+  }
+}
+
+async function loadEvidence() {
+  try {
+    const res = await fetch(`${API}/evidence/list`);
+    if (res.status === 401) {
+      const tbody = document.getElementById("evidenceTable").querySelector("tbody");
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--gold)">🔐 Log in to view vaulted evidence documents.</td></tr>`;
+      document.getElementById("valEvidence").textContent = "0 Docs";
+      return;
+    }
+    const d = await res.json();
+    const tbody = document.getElementById("evidenceTable").querySelector("tbody");
+    
+    document.getElementById("valEvidence").textContent = d.evidence.length + " Docs";
+
+    if(d.evidence && d.evidence.length) {
+      tbody.innerHTML = d.evidence.map(e => `
+        <tr>
+          <td><strong>${e.filename}</strong></td>
+          <td>${e.category}</td>
+          <td><span class="badge badge-warning">${e.control_id}</span></td>
+          <td><code style="color:var(--gold);font-size:.75rem">${e.file_hash.substring(0, 16)}...</code></td>
+          <td><span class="badge badge-success">${e.status}</span></td>
+        </tr>
+      `).join("");
+    } else {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--slate)">No evidence documents vaulted yet.</td></tr>`;
+    }
+  } catch(e) {
+    console.error("Error loading evidence: ", e);
+  }
+}
+
+async function uploadEvidence(e) {
+  e.preventDefault();
+  if (!window.currentUser) {
+    if (confirm("To upload and vault evidence documents, you must log in or register. Would you like to go to the login page now?")) {
+      window.location.href = "/login.html";
+    }
+    return;
+  }
+  const fileInput = document.getElementById("eviFile");
+  if(!fileInput.files.length) {
+    alert("Please select a file to upload.");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("file", fileInput.files[0]);
+  formData.append("category", document.getElementById("eviCategory").value);
+  formData.append("control_id", document.getElementById("eviControl").value);
+  formData.append("uploaded_by", "GRC Executive Lead");
+
+  try {
+    const res = await fetch(`${API}/evidence/upload`, {
+      method: "POST",
+      body: formData
+    });
+    const result = await res.json();
+    if(result.error) {
+      alert("Upload failed: " + result.error);
+    } else {
+      alert("Evidence document securely hashed and vaulted successfully!");
+      loadEvidence();
+      loadLogs();
+      document.getElementById("evidenceForm").reset();
+    }
+  } catch(err) {
+    alert("Network error occurred during evidence upload.");
+  }
+}
+
+async function loadLogs() {
+  try {
+    const res = await fetch(`${API}/logs`);
+    if (res.status === 401) {
+      const tbody = document.getElementById("logsTable").querySelector("tbody");
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--gold)">🔐 Log in to view system audit logs.</td></tr>`;
+      return;
+    }
+    const d = await res.json();
+    const tbody = document.getElementById("logsTable").querySelector("tbody");
+    if(d.logs && d.logs.length) {
+      tbody.innerHTML = d.logs.map(l => `
+        <tr>
+          <td><span style="color:var(--slate);font-size:.75rem">${new Date(l.timestamp).toLocaleString()}</span></td>
+          <td><strong>${l.username}</strong> (${l.role})</td>
+          <td style="color:var(--gold)">${l.action}</td>
+          <td><code>${l.ip_address}</code></td>
+        </tr>
+      `).join("");
+    } else {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--slate)">No logs recorded in audit trail.</td></tr>`;
+    }
+  } catch(e) {
+    console.error("Error loading logs: ", e);
+  }
+}
+</script>
+</body>
+</html>

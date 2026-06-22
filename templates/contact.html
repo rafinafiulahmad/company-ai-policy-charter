@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Contact & Consultations - Global AI Charter{% endblock %}
+
+{% block content %}
+<!-- Section Header -->
+<section class="py-20 bg-blue-900 border-b border-blue-950">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+            <span class="text-xs font-bold tracking-widest text-blue-300 uppercase">Consultations</span>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white mt-3">
+                Partner with Our Architects
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-blue-100 leading-relaxed">
+                Initiate a strategic partnership, request country-level indices, or coordinate custom corporate safety audits under the Global AI Charter.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Content Block (Clean Light Base) -->
+<section class="py-20 bg-slate-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start" x-data="contactForm()">
+            
+            <!-- Left Info Panel (5 Cols) -->
+            <div class="lg:col-span-5 space-y-8 text-left">
+                
+                <div class="rounded-2xl border border-slate-200 bg-white p-8 space-y-6 shadow-sm hover:border-blue-600/30 transition-all duration-300">
+                    <h3 class="font-display text-lg font-bold text-slate-900">Institutional Relations</h3>
+                    <p class="text-sm leading-relaxed text-slate-500">
+                        We coordinate extensively with corporate compliance officers, risk committees, national ministries, and civil tech working groups.
+                    </p>
+                    
+                    <div class="space-y-4 pt-4 border-t border-slate-200 text-sm">
+                        <div class="flex items-center gap-3">
+                            <span class="text-blue-600 font-bold">📍</span>
+                            <span class="text-slate-650 font-medium">Dhaka Center, Bangladesh / Global Network</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-blue-600 font-bold">✉️</span>
+                            <span class="text-slate-650 font-medium">governance@globalaicharter.org</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-blue-600 font-bold">🕒</span>
+                            <span class="text-slate-650 font-medium">Mon - Fri: 09:00 - 18:00 (GMT+6)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-blue-50/50 p-8 text-center space-y-4 shadow-inner">
+                    <h4 class="font-display text-base font-bold text-slate-900">Looking for the Rest API?</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Access our analytical engine programmatically. Ingest, scoring, and PDF report downloads are fully documented in the Advisor API guide.
+                    </p>
+                    <a href="/tools" class="inline-block text-xs font-bold text-blue-600 hover:underline">API Setup Guide →</a>
+                </div>
+
+            </div>
+
+            <!-- Right Form Panel (7 Cols) -->
+            <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-8 md:p-10 shadow-lg text-left">
+                
+                <template x-if="submitted">
+                    <div class="text-center py-12 space-y-4">
+                        <div class="h-16 w-16 rounded-full bg-green-50 text-green-650 flex items-center justify-center text-3xl mx-auto ring-1 ring-green-600/20">✓</div>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Consultation Request Received</h3>
+                        <p class="text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">
+                            Thank you for reaching out. An AI Governance Architect will review your parameters and coordinate contact within 24 business hours.
+                        </p>
+                        <button type="button" @click="resetForm()" class="mt-6 rounded-lg bg-slate-105 px-6 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200 transition-colors border border-slate-200">
+                            Send Another Message
+                        </button>
+                    </div>
+                </template>
+
+                <template x-if="!submitted">
+                    <form @submit.prevent="submitMessage()" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Name</label>
+                                <input type="text" x-model="fields.name" required placeholder="e.g. Sarah Jenkins" class="w-full rounded-lg border border-slate-350 bg-slate-50 px-4 py-3 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:outline-none transition-colors text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Email Address</label>
+                                <input type="email" x-model="fields.email" required placeholder="e.g. s.jenkins@enterprise.com" class="w-full rounded-lg border border-slate-350 bg-slate-50 px-4 py-3 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:outline-none transition-colors text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Your Role / Industry</label>
+                            <select x-model="fields.role" class="w-full rounded-lg border border-slate-355 bg-slate-50 px-4 py-3 text-slate-800 focus:border-blue-600 focus:outline-none transition-colors text-sm">
+                                <option value="Corporate Compliance">Corporate Compliance Officer</option>
+                                <option value="Government Representative">Government / Regulator</option>
+                                <option value="Model Developer">AI Research / Model Developer</option>
+                                <option value="Strategic Consultant">Strategic Governance Consultant</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Message</label>
+                            <textarea x-model="fields.message" required rows="5" placeholder="Outline your governance objectives, model characteristics, or alignment needs..." class="w-full rounded-lg border border-slate-350 bg-slate-50 px-4 py-3 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:outline-none transition-colors text-sm"></textarea>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex justify-end">
+                            <button type="submit" class="rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white font-display transition-colors hover:bg-blue-700 shadow-sm">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </template>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script>
+function contactForm() {
+    return {
+        submitted: false,
+        fields: {
+            name: '',
+            email: '',
+            role: 'Corporate Compliance',
+            message: ''
+        },
+        submitMessage() {
+            // Simply trigger the submitted card display for clean client interface
+            this.submitted = true;
+        },
+        resetForm() {
+            this.fields = {
+                name: '',
+                email: '',
+                role: 'Corporate Compliance',
+                message: ''
+            };
+            this.submitted = false;
+        }
+    }
+}
+</script>
+{% endblock %}

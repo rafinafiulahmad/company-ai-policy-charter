@@ -1,0 +1,106 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Global AI Charter — .gitignore
+# Protects proprietary engine code, secrets, and large data volumes.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Secrets & Environment ─────────────────────────────────────────────────────
+.env
+*.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# ── Proprietary Core Engine (not for public release) ─────────────────────────
+analyzer.py
+policy_engine.py
+grc_engine.py
+models.py
+auth.py
+migrate.py
+migrate_postgres.py
+upload_security.py
+load_test.py
+
+# ── Large Proprietary Data Volumes ────────────────────────────────────────────
+volume_1_policy_encyclopedia.json
+volume_2_global_updates_2026.json
+volume_3_industry_compliance_manual.json
+final_master_handbook.json
+Master_AI_Policy_Research.json
+
+# ── Sensitive Company / Research Data ─────────────────────────────────────────
+advisor_users.db
+*.db
+*.sqlite
+*.sqlite3
+backups/
+uploads/
+Archive_Policies/
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+env/
+ENV/
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.installed.cfg
+
+# ── Node / Frontend ───────────────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+dist/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+
+# ── OS & Editor ───────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V8
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ── Testing & Coverage ────────────────────────────────────────────────────────
+test_backend.py
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ── Alembic / DB Migrations (internal) ───────────────────────────────────────
+alembic/versions/
+
+# ── Temporary Scratch Files ───────────────────────────────────────────────────
+scratch/
+*.tmp
+*.bak
+performance_report.json
+
+# ── Docker Volumes ────────────────────────────────────────────────────────────
+docker-volumes/

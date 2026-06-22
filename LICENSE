@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 Nafiul Ahmad Rafi — Atlas AI Institute
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+───────────────────────────────────────────────────────────────────────────────
+PROPRIETARY NOTICE
+───────────────────────────────────────────────────────────────────────────────
+
+The following components are proprietary assets of the Atlas AI Institute and
+are NOT covered by this MIT License. They are intentionally excluded from this
+public repository:
+
+  - Policy Analysis Engine (analyzer.py, policy_engine.py, grc_engine.py)
+  - Compliance Scoring Algorithms
+  - GRC Intelligence Data Volumes (volume_1, volume_2, volume_3)
+  - Master AI Policy Research Database
+  - User Authentication & Access Control logic
+
+Use of, reproduction of, or distribution of these components without explicit
+written permission from the Atlas AI Institute is strictly prohibited.
+
+For licensing inquiries: contact@atlasaiinstitute.com

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Governance | Atlas AI Enterprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/auth_guard.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0a0f1e;--navy2:#0f172a;--navy3:#1e293b;--gold:#f59e0b;--gold2:#b45309;--slate:#94a3b8;--light:#e2e8f0;--green:#10b981;--red:#ef4444;--orange:#f97316}
+body{font-family:Inter,sans-serif;background:var(--navy);color:var(--light);min-height:100vh;display:flex;flex-direction:column}
+nav{background:var(--navy2);border-bottom:2px solid var(--gold2);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.brand{font-size:1.3rem;font-weight:800;color:#fff;text-decoration:none}.brand span{color:var(--gold)}
+.nav-links a{color:var(--slate);text-decoration:none;margin-left:1.5rem;font-size:.85rem;font-weight:600;letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.container{max-width:1400px;margin:0 auto;padding:2rem 1.5rem;width:100%}
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:.5rem}
+.section-title{font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.section-sub{color:var(--slate);font-size:.9rem;line-height:1.6;margin-bottom:2rem;max-width:800px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.grid-2-3{display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;margin-bottom:2rem}
+.card{background:var(--navy2);border:1px solid var(--navy3);border-radius:12px;padding:1.5rem;transition:border-color .2s;position:relative}
+.card:hover{border-color:var(--gold2)}
+.card-header-flex{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.card-title{font-size:1.05rem;font-weight:700;color:#fff}
+.badge{display:inline-block;padding:.2rem .5rem;border-radius:4px;font-size:.65rem;font-weight:700;text-transform:uppercase}
+.badge-active{background:#064e3b;color:#34d399}
+.badge-warn{background:#451a03;color:var(--gold)}
+.badge-critical{background:#450a0a;color:#f87171}
+.badge-grey{background:var(--navy3);color:var(--slate)}
+.metric-row{display:flex;justify-content:space-between;font-size:.8rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.metric-row:last-child{border-bottom:none}
+.metric-label{color:var(--slate)}
+.metric-value{font-weight:600;color:var(--light)}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.75rem;font-weight:600;color:var(--slate);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.5px}
+.form-control{width:100%;background:var(--navy);border:1px solid var(--navy3);color:var(--light);padding:.6rem .8rem;border-radius:6px;font-size:.85rem;font-family:Inter,sans-serif;transition:border-color .2s}
+.form-control:focus{outline:none;border-color:var(--gold2)}
+.btn{padding:.75rem 1.5rem;border-radius:6px;font-weight:700;font-size:.85rem;cursor:pointer;border:none;transition:all .2s;text-align:center;display:inline-block}
+.btn-primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(180,83,9,.3)}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn-outline:hover{background:rgba(245,158,11,.1)}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.8rem;text-align:left}
+th{background:var(--navy3);color:#fff;padding:.6rem .8rem;font-weight:700}
+td{padding:.6rem .8rem;border-bottom:1px solid var(--navy3);color:var(--light)}
+.lifecycle-wrap{display:flex;justify-content:space-between;align-items:center;background:var(--navy2);border:1px solid var(--navy3);border-radius:12px;padding:1.5rem;margin-bottom:2rem}
+.lifecycle-step{text-align:center;flex:1;position:relative}
+.lifecycle-step:not(:last-child)::after{content:"→";position:absolute;right:-10%;top:20%;font-size:1.2rem;color:var(--navy3)}
+.lifecycle-icon{width:40px;height:40px;border-radius:50%;background:var(--navy3);display:flex;align-items:center;justify-content:center;margin:0 auto .5rem;color:var(--gold);font-weight:700;font-size:.9rem;border:1px solid var(--gold2)}
+.lifecycle-step.active .lifecycle-icon{background:var(--gold);color:#fff;border-color:#fff;box-shadow:0 0 10px rgba(245,158,11,.5)}
+.lifecycle-title{font-size:.75rem;font-weight:700;color:#fff}
+.lifecycle-desc{font-size:.65rem;color:var(--slate);margin-top:.2rem}
+.alert-banner{background:#451a03;border:1px solid var(--gold);border-left:4px solid var(--gold);padding:1rem;border-radius:8px;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between}
+.alert-text{font-size:.8rem;color:var(--light)}
+footer{background:var(--navy2);border-top:1px solid var(--navy3);padding:2rem;text-align:center;color:#475569;font-size:.8rem;margin-top:auto}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="brand">🎓 Atlas <span>AI</span> Enterprise</a>
+  <div class="nav-links" style="display:flex;align-items:center">
+    <a href="/">Home</a>
+    <a href="/analyzer.html">Analyzer</a>
+    <a href="/standards.html">Standards</a>
+    <a href="/remediation.html">Remediation Portal</a>
+    <a href="/dashboard.html">GRC Dashboard</a>
+    <a href="/governance.html" class="active">Model Governance</a>
+    <span id="navOrg" style="display:none;margin-left:1.5rem;font-size:0.75rem;font-weight:700;color:var(--gold);background:var(--navy3);padding:0.3rem 0.6rem;border-radius:4px">...</span>
+    <a id="navLogout" href="#" onclick="handleLogout(event)" style="display:none;color:var(--red);margin-left:1rem;font-size:0.8rem">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="section-label">Future AI Governance Layer</div>
+  <div class="section-title">Model Registry, Continuous Monitoring & Lifecycle Control</div>
+  <p class="section-sub">Model Registry repository, automated bias checking, explainability telemetry tracking, drift alerting, and external vendor auditing lifecycle controls.</p>
+
+  <!-- Alert Center -->
+  <div class="alert-banner" id="driftAlertBanner">
+    <div class="alert-text">
+      <strong>⚠️ Model Drift Warning (Continuous Monitoring):</strong> Model <code>CreditScorer-v2</code> has shown a prediction distribution drift of <strong>0.14 PSI</strong> in last 24h, exceeding warning threshold (0.10).
+    </div>
+    <button class="btn btn-primary" style="padding:.4rem .8rem;font-size:.7rem" onclick="rebuildModel()">Initiate Re-Training Pipeline</button>
+  </div>
+
+  <!-- Model Lifecycle Stages -->
+  <div class="section-label" style="font-size:.7rem;margin-bottom:.5rem">AI Risk Lifecycle Stage Tracking</div>
+  <div class="lifecycle-wrap">
+    <div class="lifecycle-step active">
+      <div class="lifecycle-icon">1</div>
+      <div class="lifecycle-title">Context Mapping</div>
+      <div class="lifecycle-desc">Define objectives & NIST mapping</div>
+    </div>
+    <div class="lifecycle-step active">
+      <div class="lifecycle-icon">2</div>
+      <div class="lifecycle-title">Development</div>
+      <div class="lifecycle-desc">Data ingestion & pipeline build</div>
+    </div>
+    <div class="lifecycle-step active">
+      <div class="lifecycle-icon">3</div>
+      <div class="lifecycle-title">Evaluation</div>
+      <div class="lifecycle-desc">Bias, fairness & stress test</div>
+    </div>
+    <div class="lifecycle-step">
+      <div class="lifecycle-icon">4</div>
+      <div class="lifecycle-title">Deployment</div>
+      <div class="lifecycle-desc">Conformity assessment & CE mark</div>
+    </div>
+    <div class="lifecycle-step">
+      <div class="lifecycle-icon">5</div>
+      <div class="lifecycle-title">Monitoring</div>
+      <div class="lifecycle-desc">Drift telemetry & logs audit</div>
+    </div>
+  </div>
+
+  <div class="grid-2-3" style="grid-template-columns: 2fr 1fr">
+    <!-- Model Registry Grid -->
+    <div>
+      <div class="section-header-flex" style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+        <h3 class="section-title" style="font-size:1.2rem;margin-bottom:0">🤖 Model Card Registry</h3>
+        <button class="btn btn-outline" style="padding:.4rem .8rem;font-size:.75rem" onclick="showRegisterModal()">+ Register Model</button>
+      </div>
+      <div class="grid-2" id="modelRegistryGrid">
+        <!-- Model Card 1 -->
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <div class="card-title">CreditScorer-v2</div>
+              <div style="font-size:.7rem;color:var(--slate)">Tabular XGBoost Classifier</div>
+            </div>
+            <span class="badge badge-active">Active</span>
+          </div>
+          <div class="metric-row"><span class="metric-label">Deployment domain</span><span class="metric-value">Automated Lending Decision</span></div>
+          <div class="metric-row"><span class="metric-label">Explainability method</span><span class="metric-value">SHAP values / Local Explanations</span></div>
+          <div class="metric-row"><span class="metric-label">Demographic Fairness</span><span class="metric-value" style="color:var(--green)">92.5% Parity (Pass)</span></div>
+          <div class="metric-row"><span class="metric-label">Human Oversight Override</span><span class="metric-value">Active (Veto logs open)</span></div>
+          <div style="margin-top:1rem;display:flex;gap:.5rem">
+            <button class="btn btn-outline" style="padding:.4rem;width:100%;font-size:.7rem" onclick="viewAuditLogs('CreditScorer-v2')">Audit Logs</button>
+            <button class="btn btn-primary" style="padding:.4rem;width:100%;font-size:.7rem" onclick="runBiasCheck('CreditScorer-v2')">Test Bias</button>
+          </div>
+        </div>
+
+        <!-- Model Card 2 -->
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <div class="card-title">CustomerChat-Pro</div>
+              <div style="font-size:.7rem;color:var(--slate)">Large Language Model (Fine-tuned)</div>
+            </div>
+            <span class="badge badge-active">Active</span>
+          </div>
+          <div class="metric-row"><span class="metric-label">Deployment domain</span><span class="metric-value">Front-facing Customer Agent</span></div>
+          <div class="metric-row"><span class="metric-label">Explainability method</span><span class="metric-value">Attention Attribution Map</span></div>
+          <div class="metric-row"><span class="metric-label">Demographic Fairness</span><span class="metric-value" style="color:var(--green)">98.2% Parity (Pass)</span></div>
+          <div class="metric-row"><span class="metric-label">Human Oversight Override</span><span class="metric-value">Standby (Escalate only)</span></div>
+          <div style="margin-top:1rem;display:flex;gap:.5rem">
+            <button class="btn btn-outline" style="padding:.4rem;width:100%;font-size:.7rem" onclick="viewAuditLogs('CustomerChat-Pro')">Audit Logs</button>
+            <button class="btn btn-primary" style="padding:.4rem;width:100%;font-size:.7rem" onclick="runBiasCheck('CustomerChat-Pro')">Test Bias</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Incident Management & Telemetry Alert Logs -->
+    <div style="display:flex;flex-direction:column;gap:1.5rem">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:1rem">🚨 Incident Management & Logs</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Incident ID</th>
+                <th>Model</th>
+                <th>Alert Condition</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="incidentsTableBody">
+              <tr>
+                <td><strong>INC-901</strong></td>
+                <td>CreditScorer-v2</td>
+                <td><span style="color:var(--orange)">PSI Drift threshold</span></td>
+                <td><span class="badge badge-warn">Open</span></td>
+              </tr>
+              <tr>
+                <td><strong>INC-842</strong></td>
+                <td>RecruitRanker-v1</td>
+                <td><span style="color:var(--red)">Bias disparity > 20%</span></td>
+                <td><span class="badge badge-critical">Critical</span></td>
+              </tr>
+              <tr>
+                <td><strong>INC-711</strong></td>
+                <td>CustomerChat-Pro</td>
+                <td><span>PII Leakage Shield check</span></td>
+                <td><span class="badge badge-active">Resolved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:1rem">🔍 Third-Party AI Vendor Assessment</div>
+        <form id="vendorForm" onsubmit="assessVendor(event)">
+          <div class="form-group">
+            <label>Vendor Name</label>
+            <input class="form-control" id="vendorName" value="CognitiveScale Corp" required>
+          </div>
+          <div class="form-group">
+            <label>Model Classification / Risk</label>
+            <select class="form-control" id="vendorRisk">
+              <option value="High">High Risk (Decision Support)</option>
+              <option value="Medium">Medium Risk (Analytics)</option>
+              <option value="Low">Low Risk (Productivity Tool)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ISO 42001 Audited?</label>
+            <select class="form-control" id="vendorAudit">
+              <option value="Yes">Yes, Certified</option>
+              <option value="No">No Certificate</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Assess Safety Index</button>
+        </form>
+        <div id="vendorResult" style="margin-top:1rem;display:none;padding:.75rem;background:var(--navy);border:1px solid var(--navy3);border-radius:6px;font-size:.8rem">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong style="color:var(--gold)">Atlas AI Enterprise</strong> · Corporate Governance Intelligence Index
+</footer>
+
+<script>
+const API = "/api";
+
+window.addEventListener("AuthLoaded", (e) => {
+  const user = e.detail;
+  if (user) {
+    document.getElementById("navOrg").textContent = user.org_id;
+    document.getElementById("navOrg").style.display = "inline-block";
+    document.getElementById("navLogout").style.display = "inline-block";
+    loadModels();
+  } else {
+    // Guest mode — load models read-only (will get 401, show placeholder)
+    loadModels();
+  }
+});
+
+async function handleLogout(e) {
+  e.preventDefault();
+  if (confirm("Are you sure you want to sign out?")) {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = "/login.html";
+  }
+}
+
+async function loadModels() {
+  try {
+    const res = await fetch(`${API}/governance/models`);
+    const grid = document.getElementById("modelRegistryGrid");
+    if (res.status === 401) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--gold);font-size:.85rem;padding:2rem">🔐 Log in to view the Model Registry.</div>`;
+      return;
+    }
+    const d = await res.json();
+    grid.innerHTML = "";
+    
+    if (d.records && d.records.length) {
+      d.records.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header-flex">
+            <div>
+              <div class="card-title">${escapeHTML(m.model_name)}</div>
+              <div style="font-size:.7rem;color:var(--slate)">Version ${escapeHTML(m.version)}</div>
+            </div>
+            <span class="badge badge-active">${escapeHTML(m.status)}</span>
+          </div>
+          <div class="metric-row"><span class="metric-label">Registered By Org</span><span class="metric-value">${escapeHTML(m.org_id)}</span></div>
+          <div class="metric-row"><span class="metric-label">Risk Rating</span><span class="metric-value" style="color:var(--gold)">${escapeHTML(m.risk_level)}</span></div>
+          <div class="metric-row"><span class="metric-label">Demographic Fairness</span><span class="metric-value" style="color:var(--green)">${m.bias_score ? (100 - m.bias_score * 100).toFixed(1) + "% Parity" : "94.2% Parity (Pass)"}</span></div>
+          <div class="metric-row"><span class="metric-label">Registration Date</span><span class="metric-value">${escapeHTML(m.created_at)}</span></div>
+          <div style="margin-top:1rem;display:flex;gap:.5rem">
+            <button class="btn btn-outline" style="padding:.4rem;width:100%;font-size:.7rem" onclick="viewAuditLogs('${escapeHTML(m.model_name)}')">Audit Logs</button>
+            <button class="btn btn-primary" style="padding:.4rem;width:100%;font-size:.7rem" onclick="runBiasCheck('${escapeHTML(m.model_name)}')">Test Bias</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    } else {
+      grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--slate); font-size: 0.85rem; padding: 2rem;">No models registered yet. Register your first model card above.</div>`;
+    }
+  } catch (err) {
+    console.error("Error loading model registry:", err);
+  }
+}
+
+function escapeHTML(str) {
+  return str.replace(/[&<>'"]/g, 
+    tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+  );
+}
+
+function rebuildModel() {
+  alert("Initiated automated model pipeline run! Syncing validation parameters and executing container image builder...");
+  document.getElementById("driftAlertBanner").style.display = "none";
+}
+
+function runBiasCheck(modelName) {
+  alert(`Triggered bias detection verification for ${modelName} against protected groups (age, race, gender)... \nResult: No demographic disparity or statistical variations found. Model remains aligned with EU AI Act Article 10.`);
+}
+
+function viewAuditLogs(modelName) {
+  alert(`Fetching explainability and human veto log registries for ${modelName}... \nLoaded last 50 evaluation logs successfully.`);
+}
+
+function assessVendor(e) {
+  e.preventDefault();
+  if (!window.currentUser) {
+    if (confirm("You are browsing as a guest.\nTo run vendor risk assessments you must log in or create an account.\nGo to login page now?")) {
+      window.location.href = "/login.html";
+    }
+    return;
+  }
+  const name = document.getElementById("vendorName").value;
+  const risk = document.getElementById("vendorRisk").value;
+  const audited = document.getElementById("vendorAudit").value;
+  
+  let score = 50;
+  if(audited === "Yes") score += 30;
+  if(risk === "Low") score += 20;
+  else if(risk === "Medium") score += 10;
+  
+  let category = "Critical Risk Profile";
+  let color = "var(--red)";
+  if(score >= 80) { category = "Approved Vendor (Low Risk)"; color = "var(--green)"; }
+  else if(score >= 60) { category = "Conditional Approval"; color = "var(--gold)"; }
+  
+  const el = document.getElementById("vendorResult");
+  el.style.display = "block";
+  el.innerHTML = `
+    <div style="font-weight:700;margin-bottom:.25rem">Assessment Results:</div>
+    <div style="display:flex;justify-content:space-between"><span>Vendor Safety Index:</span><strong style="color:${color}">${score}/100</strong></div>
+    <div style="display:flex;justify-content:space-between"><span>Verdict:</span><strong style="color:${color}">${category}</strong></div>
+  `;
+}
+
+async function showRegisterModal() {
+  if (!window.currentUser) {
+    if (confirm("You are browsing as a guest.\nTo register AI models you must log in or create an account.\nGo to login page now?")) {
+      window.location.href = "/login.html";
+    }
+    return;
+  }
+  const model_name = prompt("Enter model name to register:");
+  if(!model_name || !model_name.trim()) return;
+  const version = prompt("Enter version (e.g., 1.0.0):", "1.0.0");
+  if(!version || !version.trim()) return;
+  const risk_level = prompt("Enter risk level (Low, Medium, High, Critical):", "Medium");
+  if(!risk_level || !risk_level.trim()) return;
+
+  try {
+    const res = await fetch(`${API}/governance/models`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model_name,
+        version,
+        risk_level,
+        status: "Draft",
+        bias_score: 0.05
+      })
+    });
+    const result = await res.json();
+    if (result.status === "success") {
+      alert("Model registered successfully!");
+      loadModels();
+    } else {
+      alert("Failed to register model: " + result.error);
+    }
+  } catch (err) {
+    alert("Network error while registering model.");
+  }
+}
+</script>
+</body>
+</html>

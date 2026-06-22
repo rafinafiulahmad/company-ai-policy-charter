@@ -1,0 +1,1468 @@
+{% extends "base.html" %}
+
+{% block title %}Compliance Workspace - Global AI Charter{% endblock %}
+
+{% block content %}
+<!-- Top Header Block -->
+<section class="relative py-14 bg-blue-900 border-b border-blue-950">
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-200 ring-1 ring-inset ring-white/20 mb-5">
+            <span class="h-1.5 w-1.5 rounded-full bg-blue-300 animate-pulse"></span>
+            Global AI Charter — Compliance Terminal
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Corporate <span class="text-blue-300">AI Compliance Workspace</span>
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-blue-100 max-w-2xl leading-relaxed">
+            Sovereign compliance diagnostics, step-by-step policy draft architectures, international standards registries, and professional ReportLab PDF downloads under the official Global AI Charter.
+        </p>
+    </div>
+</section>
+
+<!-- Tools Core Section (Alpine.js State - White & Blue Theme) -->
+<section class="py-12 bg-slate-50 min-h-[700px] text-slate-850" x-data="toolsWorkspace()" x-init="checkAuthStatus()">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- LOADING INDICATOR -->
+        <div x-show="loading" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
+            <div class="flex flex-col items-center gap-4 bg-white p-6 rounded-2xl shadow-xl border border-slate-200">
+                <div class="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"></div>
+                <p class="text-sm font-semibold text-blue-600 font-display">Authorizing secure session...</p>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- STATE 1: GATED PREMIUM PORTAL ENTRANCE (If not logged in) -->
+        <!-- ============================================================== -->
+        <div x-show="!auth" class="space-y-16 animate-in fade-in duration-300" x-cloak>
+            
+            <!-- Welcome Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900">
+                    Unlock Global Compliance Infrastructure
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-655 leading-relaxed">
+                    Access to our suite of professional diagnostics, policy compiler engines, and compliance search indices is restricted to verified enterprise consultants and partner officers under the Global AI Charter standards. Choose a corporate tier below to initialize your credentials.
+                </p>
+            </div>
+
+            <!-- Side-by-Side 3 Pricing Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Standard Executive PDF Audit -->
+                <div class="rounded-2xl border border-slate-200 bg-white p-8 flex flex-col justify-between hover:border-blue-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative group shadow-sm">
+                    <div class="space-y-4">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block">STANDARD SOLUTION</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Executive PDF Audit</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Dynamic, publication-grade ReportLab PDF exports containing NIST AI RMF and EU AI Act compliance risk matrices for stakeholders.
+                        </p>
+                        <div class="border-t border-slate-100 pt-6 space-y-3">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-600">
+                                <span class="text-blue-600 font-bold">✓</span>
+                                <span>Publication-grade PDF reports</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-600">
+                                <span class="text-blue-600 font-bold">✓</span>
+                                <span>NIST & EU Gaps Summary Matrices</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-400 line-through">
+                                <span>✕ Custom policy wizard templates</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4">
+                        <span class="block font-display text-3xl font-extrabold text-blue-600">$1,000 <span class="text-xs text-slate-450 font-normal">/ Audit</span></span>
+                        <button @click="selectTier('Standard PDF Audit ($1,000 USD)')" class="w-full rounded-lg bg-slate-50 border border-slate-200 py-3 text-xs font-bold text-slate-700 mt-4 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:border-transparent">
+                            Select Plan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Professional Policy Draft & Customize -->
+                <div class="rounded-2xl border-2 border-blue-600 bg-white p-8 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 relative shadow-md shadow-blue-500/5 group">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-4 py-1 text-[9px] font-bold text-white uppercase tracking-widest shadow">
+                        MOST POPULAR
+                    </div>
+                    <div class="space-y-4">
+                        <span class="text-[9px] font-bold text-blue-600 uppercase tracking-widest block">PROFESSIONAL TERMINAL</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Policy Draft & Customize</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Unlimited policy compilations using our step-by-step custom wizard questionnaire, copy-to-clipboard rights, and dynamic scanning.
+                        </p>
+                        <div class="border-t border-slate-100 pt-6 space-y-3">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-600">
+                                <span class="text-blue-600 font-bold">✓</span>
+                                <span>All Standard PDF deliverables</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-600">
+                                <span class="text-blue-600 font-bold">✓</span>
+                                <span>Custom Wizard Policy Compiler</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-600">
+                                <span class="text-blue-600 font-bold">✓</span>
+                                <span>Active ingest scanning suite</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4">
+                        <span class="block font-display text-3xl font-extrabold text-blue-600">$1,500 <span class="text-xs text-slate-450 font-normal">/ Suite</span></span>
+                        <button @click="selectTier('Policy Draft & Customize ($1,500 USD)')" class="w-full rounded-lg bg-blue-600 py-3 text-xs font-bold text-white mt-4 transition-colors hover:bg-blue-700 shadow-md">
+                            Select Plan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Enterprise Customized & Strategic Support -->
+                <div class="rounded-2xl border border-slate-200 bg-white p-8 flex flex-col justify-between hover:border-blue-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative group shadow-sm">
+                    <div class="space-y-4">
+                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block">ENTERPRISE TIER</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Customized Support</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Full standards search engine query logs, customized sovereign AI checks, ISO 42001 verification support, and priority consultant availability.
+                        </p>
+                        <div class="border-t border-slate-100 pt-6 space-y-3">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-600">
+                                <span class="text-blue-600 font-bold">✓</span>
+                                <span>All Professional Suite features</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-600">
+                                <span class="text-blue-600 font-bold">✓</span>
+                                <span>Standards Search Engine Access</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-600">
+                                <span class="text-blue-600 font-bold">✓</span>
+                                <span>1-on-1 Strategic Expert Support</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4">
+                        <span class="block font-display text-3xl font-extrabold text-blue-600">$2,500 <span class="text-xs text-slate-450 font-normal">/ Month</span></span>
+                        <button @click="selectTier('Customized Enterprise Support ($2,500 USD)')" class="w-full rounded-lg bg-slate-50 border border-slate-200 py-3 text-xs font-bold text-slate-700 mt-4 transition-colors group-hover:bg-blue-600 group-hover:text-white group-hover:border-transparent">
+                            Select Plan
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Gated Authentication Component -->
+            <div id="authContainer" class="max-w-md mx-auto rounded-2xl border border-slate-200 bg-white p-8 shadow-xl relative scroll-mt-24">
+                
+                <!-- Dynamic Selection banner -->
+                <div x-show="selectedPlan" x-cloak class="p-3 mb-6 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-700 font-semibold text-center animate-bounce">
+                    Plan Selected: <span x-text="selectedPlan" class="text-slate-900 font-bold"></span>
+                </div>
+
+                <!-- Tabs inside Entrance Card -->
+                <div class="flex justify-center border-b border-slate-150 mb-6 max-w-xs mx-auto">
+                    <button @click="authTab = 'login'" class="flex-1 pb-3 text-sm font-semibold transition-colors border-b-2" :class="authTab === 'login' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-400 hover:text-slate-600'">
+                        Sign In
+                    </button>
+                    <button @click="authTab = 'register'" class="flex-1 pb-3 text-sm font-semibold transition-colors border-b-2" :class="authTab === 'register' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-400 hover:text-slate-600'">
+                        Create Profile
+                    </button>
+                </div>
+
+                <!-- Error / Success Indicators -->
+                <div x-show="authError" x-text="authError" x-cloak class="p-3 mb-4 rounded bg-red-50 border border-red-150 text-xs text-red-650 text-left font-medium"></div>
+                <div x-show="authSuccess" x-text="authSuccess" x-cloak class="p-3 mb-4 rounded bg-green-50 border border-green-150 text-xs text-green-650 text-left font-medium"></div>
+
+                <!-- SIGN IN FORM -->
+                <form x-show="authTab === 'login'" @submit.prevent="handleLogin()" class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Username</label>
+                        <input type="text" x-model="loginForm.username" required placeholder="e.g. consultant" class="w-full rounded-lg border border-slate-350 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 focus:outline-none text-sm transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Password</label>
+                        <input type="password" x-model="loginForm.password" required placeholder="••••••••" class="w-full rounded-lg border border-slate-350 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 focus:outline-none text-sm transition-colors">
+                    </div>
+                    <button type="submit" class="w-full rounded-lg bg-blue-600 py-3 text-sm font-bold text-white font-display transition-colors hover:bg-blue-700 shadow-sm">
+                        Authenticate Account
+                    </button>
+                    <div class="mt-4 text-center text-[10px] text-slate-500 leading-relaxed bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                        💡 Default consultant credentials: <span class="text-slate-700 font-bold">consultant / consultant123</span>
+                    </div>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form x-show="authTab === 'register'" @submit.prevent="handleRegister()" class="space-y-4 text-left" x-cloak>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Desired Username</label>
+                        <input id="regUsername" type="text" x-model="registerForm.username" required placeholder="e.g. charter_partner" class="w-full rounded-lg border border-slate-350 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 focus:outline-none text-sm transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Access Key Password</label>
+                        <input type="password" x-model="registerForm.password" required placeholder="••••••••" class="w-full rounded-lg border border-slate-350 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 focus:outline-none text-sm transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Professional Role</label>
+                        <select x-model="registerForm.role" class="w-full rounded-lg border border-slate-350 bg-white px-4 py-2.5 text-slate-800 focus:border-blue-600 focus:outline-none text-sm transition-colors">
+                            <option value="Consultant">Governance Consultant</option>
+                            <option value="Admin">Administrator (Read/Write policies)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full rounded-lg bg-blue-600 py-3 text-sm font-bold text-white font-display transition-colors hover:bg-blue-700 shadow-sm">
+                        Create Partner Profile
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- STATE 2: FULLY UNLOCKED COMPLIANCE WORKSPACE (If logged in) -->
+        <!-- ============================================================== -->
+        <div x-show="auth" class="space-y-8 animate-in fade-in duration-300" x-cloak>
+            
+            <!-- Logged In Status Strip -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></div>
+                    <p class="text-sm text-slate-600">
+                        Enterprise Session: <span class="text-slate-900 font-bold" x-text="currentUser.username"></span> 
+                        <span class="inline-flex rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-755 ring-1 ring-blue-600/20 ml-2" x-text="currentUser.role"></span>
+                        <span x-show="selectedPlan" class="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-755 ring-1 ring-indigo-650/20 ml-2" x-text="'Plan: ' + selectedPlan"></span>
+                    </p>
+                </div>
+                <button @click="handleLogout()" class="rounded-lg bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-700 border border-slate-200 transition-colors hover:bg-slate-200 hover:text-slate-950">
+                    Sign Out Terminal
+                </button>
+            </div>
+
+            <!-- Workspace Navigation Tabs -->
+            <div class="border-b border-slate-200">
+                <nav class="flex overflow-x-auto whitespace-nowrap scrollbar-none gap-1 sm:gap-2 -mb-px">
+                    <button @click="activeTab = 'analyzer'" class="flex-shrink-0 flex items-center gap-2 px-3 sm:px-5 py-2.5 sm:py-3.5 border-b-2 font-display text-xs sm:text-sm font-semibold transition-all" :class="activeTab === 'analyzer' ? 'border-blue-600 text-blue-600 bg-white rounded-t-lg shadow-sm' : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.637 10.637Z" />
+                        </svg>
+                        Policy Gap Analyzer
+                    </button>
+                    <button @click="activeTab = 'generator'" class="flex-shrink-0 flex items-center gap-2 px-3 sm:px-5 py-2.5 sm:py-3.5 border-b-2 font-display text-xs sm:text-sm font-semibold transition-all" :class="activeTab === 'generator' ? 'border-blue-600 text-blue-600 bg-white rounded-t-lg shadow-sm' : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                        Policy Generator
+                    </button>
+                    <button @click="activeTab = 'checker'" class="flex-shrink-0 flex items-center gap-2 px-3 sm:px-5 py-2.5 sm:py-3.5 border-b-2 font-display text-xs sm:text-sm font-semibold transition-all" :class="activeTab === 'checker' ? 'border-blue-600 text-blue-600 bg-white rounded-t-lg shadow-sm' : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                        </svg>
+                        Compliance Checklists
+                    </button>
+                    <button @click="activeTab = 'search'" class="flex-shrink-0 flex items-center gap-2 px-3 sm:px-5 py-2.5 sm:py-3.5 border-b-2 font-display text-xs sm:text-sm font-semibold transition-all" :class="activeTab === 'search' ? 'border-blue-600 text-blue-600 bg-white rounded-t-lg shadow-sm' : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9s2.015-9 4.5-9m0 0a9.015 9.015 0 0 1 8.716 5.253M12 3a9.015 9.015 0 0 0-8.716 5.253m0 0A9.004 9.004 0 0 1 12 12c2.485 0 4.5-4.03 4.5-9" />
+                        </svg>
+                        Standards Search Engine
+                    </button>
+                    <button @click="activeTab = 'compare'" class="flex-shrink-0 flex items-center gap-2 px-3 sm:px-5 py-2.5 sm:py-3.5 border-b-2 font-display text-xs sm:text-sm font-semibold transition-all" :class="activeTab === 'compare' ? 'border-blue-600 text-blue-600 bg-white rounded-t-lg shadow-sm' : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-9-6h18M3 9h18" />
+                        </svg>
+                        Comparison Explorer
+                    </button>
+                </nav>
+            </div>
+
+            <!-- TAB 1: POLICY DRAFT ANALYZER WORKFLOW -->
+            <div x-show="activeTab === 'analyzer'" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left Input Panel -->
+                <div class="lg:col-span-1 rounded-xl border border-slate-200 bg-white p-6 space-y-6 h-fit shadow-sm">
+                    <h3 class="font-display text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Analyze Company Policy</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Company Name</label>
+                            <input type="text" x-model="analyzerForm.company_name" placeholder="e.g. Zenith Analytics" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 focus:outline-none text-sm transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Industry Sector</label>
+                            <select x-model="analyzerForm.niche" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-800 focus:border-blue-600 focus:outline-none text-sm transition-colors">
+                                <option value="Healthcare">Healthcare Operations</option>
+                                <option value="Fintech">Financial Services (Fintech)</option>
+                                <option value="Defense">Sovereign & Defense Systems</option>
+                                <option value="SME">General SME / Enterprise</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-xs font-bold text-slate-500 uppercase">Policy Document Text</label>
+                                <button @click="loadSamplePolicy()" class="text-xs text-blue-600 hover:underline font-semibold">Insert Sample Policy</button>
+                            </div>
+                            <textarea x-model="analyzerForm.policy_text" rows="10" placeholder="Paste your corporate AI governance charter or draft policy here..." class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 focus:outline-none text-xs leading-relaxed transition-colors font-mono"></textarea>
+                            
+                            <!-- Premium File Drag and Drop/Upload Container -->
+                            <div class="mt-3">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Or upload policy file (.txt, .json, .md)</label>
+                                <div class="relative flex items-center justify-center border border-dashed border-slate-300 rounded-lg p-3 bg-slate-50 hover:bg-slate-100/80 transition-colors cursor-pointer group">
+                                    <input type="file" @change="handleFileUpload($event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept=".txt,.json,.md">
+                                    <div class="text-center flex items-center gap-2">
+                                        <svg class="h-4 w-4 text-blue-500 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                        </svg>
+                                        <span class="text-xs font-semibold text-slate-600 group-hover:text-blue-600 transition-colors">Choose document to upload</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button @click="runPolicyAnalysis()" class="w-full rounded-lg bg-blue-600 py-3 text-sm font-bold text-white font-display transition-colors hover:bg-blue-700 flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        Scan Policy Draft
+                    </button>
+                </div>
+
+                <!-- Right Outcomes/Dashboard Panel -->
+                <div class="lg:col-span-2 space-y-6">
+                    
+                    <!-- Teaser when no analysis has run -->
+                    <div x-show="!analyzerResults" class="rounded-xl border border-slate-200 border-dashed bg-slate-100/50 p-12 text-center flex flex-col items-center justify-center min-h-[350px]">
+                        <div class="h-12 w-12 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center mb-4">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5-6h7.5m-7.5 3h7.5m-7.5 3h7.5m-7.5 3h7.5m-7.5 3H18M12 9h.008v.008H12V9Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-700">Ready for Ingest</p>
+                        <p class="text-xs text-slate-500 max-w-sm mt-2 leading-relaxed">
+                            Enter company parameters and paste your AI governance charter text on the left to trigger the heuristic scoring matrix.
+                        </p>
+                    </div>
+
+                    <!-- Analysis Dashboard Outcome -->
+                    <div x-show="analyzerResults" x-cloak class="space-y-6">
+                        
+                        <!-- Executive Summary Card -->
+                        <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-6 shadow-sm">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-4">
+                                <div>
+                                    <h4 class="font-display text-xl font-bold text-slate-900" x-text="analyzerResults.company_name + ' Compliance Audit'"></h4>
+                                    <p class="text-xs text-slate-500 mt-1" x-text="'Niche Context: ' + analyzerResults.niche"></p>
+                                </div>
+                                <button @click="downloadPDFReport()" class="rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-blue-700 flex items-center gap-2 shadow-sm animate-pulse">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                    </svg>
+                                    Download Executive PDF Report
+                                </button>
+                            </div>
+
+                            <!-- Horizontal Grid Scores -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="p-4 rounded-lg bg-slate-50 border border-slate-150 text-center relative overflow-hidden">
+                                    <span class="block text-xs font-bold text-slate-450 uppercase tracking-widest">OVERALL COMPLIANCE</span>
+                                    <span class="block font-display text-4xl font-extrabold text-blue-600 mt-2" x-text="analyzerResults.score + '%'"></span>
+                                    <div class="mt-3 w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-600 transition-all duration-1000" :style="'width: ' + analyzerResults.score + '%'"></div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-lg bg-slate-50 border border-slate-150 text-center">
+                                    <span class="block text-xs font-bold text-slate-450 uppercase tracking-widest">NIST AI RMF SCORE</span>
+                                    <span class="block font-display text-4xl font-extrabold text-blue-600 mt-2" x-text="analyzerResults.nist_score + '%'"></span>
+                                    <div class="mt-3 w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-600 transition-all duration-1000" :style="'width: ' + analyzerResults.nist_score + '%'"></div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-lg bg-slate-50 border border-slate-150 text-center">
+                                    <span class="block text-xs font-bold text-slate-455 uppercase tracking-widest">EU AI ACT SCORE</span>
+                                    <span class="block font-display text-4xl font-extrabold text-indigo-600 mt-2" x-text="analyzerResults.eu_score + '%'"></span>
+                                    <div class="mt-3 w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                        <div class="h-full bg-indigo-600 transition-all duration-1000" :style="'width: ' + analyzerResults.eu_score + '%'"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Specific Sub-Pillars Meters -->
+                        <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm">
+                            <h4 class="font-display text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">Pillar-by-Pillar Compliance Mapping</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+                                <!-- NIST -->
+                                <div class="space-y-3">
+                                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">NIST AI Risk Management Framework</span>
+                                    <div class="space-y-2">
+                                        <div>
+                                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-600">Govern (Policies & Accountability)</span><span class="text-slate-900 font-semibold" x-text="analyzerResults.breakdown.nist.govern + '%'"></span></div>
+                                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="h-full bg-blue-600" :style="'width: ' + analyzerResults.breakdown.nist.govern + '%'"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-600">Map (Operational Niche & Context)</span><span class="text-slate-900 font-semibold" x-text="analyzerResults.breakdown.nist.map + '%'"></span></div>
+                                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="h-full bg-blue-600" :style="'width: ' + analyzerResults.breakdown.nist.map + '%'"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-600">Measure (Metrics & Safety Verification)</span><span class="text-slate-900 font-semibold" x-text="analyzerResults.breakdown.nist.measure + '%'"></span></div>
+                                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="h-full bg-blue-600" :style="'width: ' + analyzerResults.breakdown.nist.measure + '%'"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-600">Manage (Vulnerability Remediation)</span><span class="text-slate-900 font-semibold" x-text="analyzerResults.breakdown.nist.manage + '%'"></span></div>
+                                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="h-full bg-blue-600" :style="'width: ' + analyzerResults.breakdown.nist.manage + '%'"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- EU -->
+                                <div class="space-y-3">
+                                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">EU AI Act / Data Protection Pillars</span>
+                                    <div class="space-y-2">
+                                        <div>
+                                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-600">Transparency (Explainability Logs)</span><span class="text-slate-900 font-semibold" x-text="analyzerResults.breakdown.eu.transparency + '%'"></span></div>
+                                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="h-full bg-indigo-650" :style="'width: ' + analyzerResults.breakdown.eu.transparency + '%'"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-600">Human Oversight (HITL Override Triggers)</span><span class="text-slate-900 font-semibold" x-text="analyzerResults.breakdown.eu.human_oversight + '%'"></span></div>
+                                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="h-full bg-indigo-650" :style="'width: ' + analyzerResults.breakdown.eu.human_oversight + '%'"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-600">Data Governance (PII Minimization Filters)</span><span class="text-slate-900 font-semibold" x-text="analyzerResults.breakdown.eu.data_governance + '%'"></span></div>
+                                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="h-full bg-indigo-650" :style="'width: ' + analyzerResults.breakdown.eu.data_governance + '%'"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-600">Cybersecurity (Prompt Injection Red-Teaming)</span><span class="text-slate-900 font-semibold" x-text="analyzerResults.breakdown.eu.cybersecurity + '%'"></span></div>
+                                            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden"><div class="h-full bg-indigo-655" :style="'width: ' + analyzerResults.breakdown.eu.cybersecurity + '%'"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gaps and Remediations List -->
+                        <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm">
+                            <h4 class="font-display text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">Compliance Exposures & Gaps Identified</h4>
+                            <div class="space-y-3">
+                                <template x-for="gap in analyzerResults.gaps" :key="gap.pillar">
+                                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex gap-4">
+                                        <div class="h-7 w-7 rounded-full bg-red-100 text-red-650 flex items-center justify-center text-sm font-bold flex-shrink-0">!</div>
+                                        <div class="space-y-1">
+                                            <div class="flex items-center gap-2">
+                                                <h5 class="text-sm font-bold text-slate-900" x-text="gap.pillar + ' Gap'"></h5>
+                                                <span class="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600" x-text="gap.framework"></span>
+                                            </div>
+                                            <p class="text-xs text-slate-600 leading-normal" x-text="gap.description"></p>
+                                            <p class="text-xs text-blue-600 font-bold pt-1">
+                                                Remediation Requirement: <span class="text-slate-705 font-normal" x-text="gap.remediation"></span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <div x-show="analyzerResults.gaps.length === 0" class="p-8 rounded-lg bg-slate-50 border border-slate-200 text-center">
+                                    <p class="text-sm text-green-650 font-bold">✓ Perfect Baseline Compliance Alignment!</p>
+                                    <p class="text-xs text-slate-500 mt-1 leading-normal">This operational draft covers all baseline transparent explainability safeguards, HITL, privacy overrides, and NIST govern principles.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sector Specific Manual Extractions -->
+                        <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-3 shadow-sm">
+                            <h4 class="font-display text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">Sector-Specific Legal Manual Guidelines</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed font-mono whitespace-pre-line bg-slate-50 p-4 rounded-lg border border-slate-200" x-html="cleanIndustryManual(analyzerResults.industry_manual)"></p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TAB 2: AI POLICY DRAFT TEMPLATE GENERATOR -->
+            <div x-show="activeTab === 'generator'" class="grid grid-cols-1 lg:grid-cols-3 gap-8" x-cloak>
+                
+                <!-- Left Wizard Form -->
+                <div class="lg:col-span-1 rounded-xl border border-slate-200 bg-white p-6 space-y-6 h-fit shadow-sm">
+                    <h3 class="font-display text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Policy Ingest Settings</h3>
+                    
+                    <!-- Wizard Steps Indicator -->
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span class="font-semibold" :class="generatorStep >= 1 ? 'text-blue-600' : ''">1. Info</span>
+                        <span class="h-px bg-slate-200 flex-grow mx-2"></span>
+                        <span class="font-semibold" :class="generatorStep >= 2 ? 'text-blue-600' : ''">2. Architecture</span>
+                        <span class="h-px bg-slate-200 flex-grow mx-2"></span>
+                        <span class="font-semibold" :class="generatorStep >= 3 ? 'text-blue-600' : ''">3. Security</span>
+                    </div>
+
+                    <!-- Step 1: Info -->
+                    <div x-show="generatorStep === 1" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-505 uppercase mb-2">Company Name</label>
+                            <input type="text" x-model="generatorForm.company_name" placeholder="e.g. Atlas Healthcare" class="w-full rounded-lg border border-slate-350 bg-slate-50 px-3.5 py-2.5 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:outline-none text-sm transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-505 uppercase mb-2">Niche Sector</label>
+                            <select x-model="generatorForm.niche" class="w-full rounded-lg border border-slate-350 bg-slate-50 px-3.5 py-2.5 text-slate-800 focus:border-blue-600 focus:outline-none text-sm transition-colors">
+                                <option value="Healthcare">Healthcare Operations</option>
+                                <option value="Fintech">Financial Services (Fintech)</option>
+                                <option value="Defense">Sovereign & Defense Systems</option>
+                                <option value="SME">General SME / Enterprise</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Architecture -->
+                    <div x-show="generatorStep === 2" class="space-y-4" x-cloak>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-505 uppercase mb-2">Are you building High-Risk Systems?</label>
+                            <p class="text-[10px] text-slate-450 mb-2 leading-normal">Biometrics, hiring filters, credit scoring, autonomous robotics, or medical diagnostics fall under High-Risk classification in the EU AI Act.</p>
+                            <select x-model="generatorForm.high_risk_systems" class="w-full rounded-lg border border-slate-355 bg-slate-50 px-3.5 py-2.5 text-slate-800 focus:border-blue-600 focus:outline-none text-sm transition-colors">
+                                <option :value="false">No (General Purpose, low-risk tools)</option>
+                                <option :value="true">Yes (Direct high-risk classifications apply)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-505 uppercase mb-2">AI Model Provenance</label>
+                            <select x-model="generatorForm.model_provenance" class="w-full rounded-lg border border-slate-355 bg-slate-50 px-3.5 py-2.5 text-slate-800 focus:border-blue-600 focus:outline-none text-sm transition-colors">
+                                <option value="proprietary">Proprietary / In-house Developed Models</option>
+                                <option value="fine-tuned">Fine-Tuned Open Source Models (Llama, Mistral)</option>
+                                <option value="public-api">Commercial APIs (OpenAI, Anthropic, Gemini)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Security & Governance -->
+                    <div x-show="generatorStep === 3" class="space-y-4" x-cloak>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-505 uppercase mb-2">Oversight Strategy</label>
+                            <select x-model="generatorForm.oversight_method" class="w-full rounded-lg border border-slate-355 bg-slate-50 px-3.5 py-2.5 text-slate-800 focus:border-blue-600 focus:outline-none text-sm transition-colors">
+                                <option value="hitl">Human-in-the-Loop (Active human override on every critical event)</option>
+                                <option value="hotl">Human-on-the-Loop (Post-hoc reviews & telemetry audits)</option>
+                                <option value="fail-safe">Automated Threshold Aborts Only (Self-governing constraints)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-505 uppercase mb-2">Data Privacy & PII Handling</label>
+                            <select x-model="generatorForm.pii_handling" class="w-full rounded-lg border border-slate-355 bg-slate-50 px-3.5 py-2.5 text-slate-800 focus:border-blue-600 focus:outline-none text-sm transition-colors">
+                                <option value="minimization">Strict Minimization (Automated redaction filters before storage)</option>
+                                <option value="encryption">Homomorphic/Symmetric Encrypted Storage Vaults</option>
+                                <option value="third-party">Third-Party Custody (No direct access, tokenized API proxy)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-3 py-2">
+                            <input type="checkbox" x-model="generatorForm.adversarial_test" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                            <div class="text-xs">
+                                <p class="font-bold text-slate-800">Adversarial Red-Teaming Controls</p>
+                                <p class="text-[10px] text-slate-500 leading-normal">Implement active firewalls to block prompt injections.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation buttons -->
+                    <div class="flex gap-4 pt-4 border-t border-slate-100">
+                        <button type="button" x-show="generatorStep > 1" @click="generatorStep--" class="flex-1 rounded-lg bg-slate-105 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-200">
+                            Back
+                        </button>
+                        <button type="button" x-show="generatorStep < 3" @click="generatorStep++" class="flex-1 rounded-lg bg-blue-600 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700">
+                            Next Step
+                        </button>
+                        <button type="button" x-show="generatorStep === 3" @click="compileAIDraftPolicy()" class="flex-1 rounded-lg bg-blue-600 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700">
+                            Compile Policy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Template Outcome Preview Panel -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div x-show="!generatedPolicy" class="rounded-xl border border-slate-200 border-dashed bg-slate-100/50 p-12 text-center flex flex-col items-center justify-center min-h-[350px]">
+                        <div class="h-12 w-12 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center mb-4">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-700">Policy Charter Builder</p>
+                        <p class="text-xs text-slate-500 max-w-sm mt-2 leading-relaxed">
+                            Set your company name, niche sector, and operational parameters on the left to instantly synthesize a customized, legally robust AI Policy Draft.
+                        </p>
+                    </div>
+
+                    <!-- Generated Preview Content -->
+                    <div x-show="generatedPolicy" x-cloak class="rounded-xl border border-slate-200 bg-white p-6 space-y-6 shadow-sm">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-4">
+                            <div>
+                                <h4 class="font-display text-lg font-bold text-slate-900">Synthesized AI Governance Charter</h4>
+                                <p class="text-xs text-slate-500 mt-1">Ready for copy/paste or direct compliance analysis.</p>
+                            </div>
+                            <div class="flex gap-2 w-full sm:w-auto">
+                                <button @click="copyGeneratedPolicyToClipboard()" class="flex-1 sm:flex-initial rounded-lg bg-slate-100 border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200 hover:text-slate-950" x-text="copyStatus"></button>
+                                <button @click="injectDraftToAnalyzer()" class="flex-1 sm:flex-initial rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-blue-700">
+                                    Analyze Generated Draft
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Policy Text Field preview -->
+                        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 max-h-[450px] overflow-y-auto text-xs text-slate-700 leading-relaxed font-mono whitespace-pre-wrap select-all selection:bg-blue-500/10" x-text="generatedPolicy"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TAB 3: INTERACTIVE COMPLIANCE CHECKLIST -->
+            <div x-show="activeTab === 'checker'" class="grid grid-cols-1 lg:grid-cols-3 gap-8" x-cloak>
+                
+                <!-- Left Dynamic Audit Progress -->
+                <div class="lg:col-span-1 rounded-xl border border-slate-200 bg-white p-6 space-y-6 h-fit shadow-sm">
+                    <h3 class="font-display text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Self-Assessment Progress</h3>
+                    
+                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-center relative overflow-hidden">
+                        <span class="block text-xs font-bold text-slate-450 uppercase tracking-widest">Calculated Readiness Score</span>
+                        <span class="block font-display text-4xl font-extrabold text-blue-600 mt-2" x-text="calculateChecklistReadiness() + '%'"></span>
+                        <div class="mt-3 w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-600 transition-all duration-300" :style="'width: ' + calculateChecklistReadiness() + '%'"></div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Remediation Guidelines based on unchecked list -->
+                    <div class="space-y-4">
+                        <span class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Required Actions Checklist</span>
+                        <div class="space-y-3">
+                            <template x-for="item in getChecklistRemediations()" :key="item.id">
+                                <div class="p-3 rounded bg-red-50 border border-red-150 text-xs text-left">
+                                    <p class="font-bold text-red-650" x-text="item.title"></p>
+                                    <p class="text-slate-600 mt-1 leading-normal" x-text="item.remediation"></p>
+                                </div>
+                            </template>
+                            
+                            <div x-show="getChecklistRemediations().length === 0" class="p-4 rounded bg-green-50 border border-green-150 text-center text-xs text-green-650 font-semibold">
+                                ✓ Awesome! All assessment criteria have been fulfilled.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Checkboxes List -->
+                <div class="lg:col-span-2 space-y-6">
+                    
+                    <!-- NIST AI RMF Section -->
+                    <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 text-left shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h4 class="font-display text-base font-bold text-slate-900 flex items-center gap-2">
+                                <span class="rounded bg-blue-50 px-2 py-0.5 text-xs text-blue-650 font-semibold ring-1 ring-blue-600/20">NIST AI RMF</span>
+                                Risk Management Baseline Check
+                            </h4>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <template x-for="item in checklist.nist" :key="item.id">
+                                <label class="flex items-start gap-4 p-3 rounded-lg border border-slate-150 bg-slate-50/50 cursor-pointer hover:border-slate-300 hover:bg-slate-50 transition-all duration-200">
+                                    <input type="checkbox" x-model="item.checked" class="mt-1 rounded border-slate-350 text-blue-600 focus:ring-blue-500">
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-900" x-text="item.title"></p>
+                                        <p class="text-xs text-slate-500 mt-0.5 leading-normal" x-text="item.desc"></p>
+                                    </div>
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- EU AI Act Section -->
+                    <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 text-left shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h4 class="font-display text-base font-bold text-slate-900 flex items-center gap-2">
+                                <span class="rounded bg-indigo-50 px-2 py-0.5 text-xs text-indigo-650 font-semibold ring-1 ring-indigo-600/20">EU AI ACT</span>
+                                European Safety & Transparency Check
+                            </h4>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <template x-for="item in checklist.eu" :key="item.id">
+                                <label class="flex items-start gap-4 p-3 rounded-lg border border-slate-150 bg-slate-50/50 cursor-pointer hover:border-slate-300 hover:bg-slate-50 transition-all duration-200">
+                                    <input type="checkbox" x-model="item.checked" class="mt-1 rounded border-slate-350 text-blue-600 focus:ring-blue-500">
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-900" x-text="item.title"></p>
+                                        <p class="text-xs text-slate-500 mt-0.5 leading-normal" x-text="item.desc"></p>
+                                    </div>
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TAB 4: STANDARDS REFERENCE SEARCH ENGINE -->
+            <div x-show="activeTab === 'search'" x-cloak>
+                <div class="space-y-6 animate-in fade-in duration-200">
+                    <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-4 shadow-sm">
+                        <h3 class="font-display text-lg font-bold text-slate-900">Full-Text Policy Reference Explorer</h3>
+                        <p class="text-xs text-slate-500 max-w-2xl leading-normal">
+                            Perform real-time full-text search across all policy repository documents stored in memory (including NIST AI RMF, EU AI Act, India DPDP Act, US Executive Orders, and top enterprise AI manifestos).
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <div class="relative flex-grow">
+                                <input type="text" x-model="standardsSearchQuery" @keyup.enter="searchStandardsRepository()" placeholder="Search terms (e.g. 'human oversight', 'consent', 'model card', 'high-risk')..." class="w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 pl-10 text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 focus:outline-none text-sm transition-colors">
+                                <div class="absolute left-3.5 top-3.5 text-slate-400">
+                                    <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.637 10.637Z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <button @click="searchStandardsRepository()" class="rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white font-display transition-colors hover:bg-blue-700 shadow-sm">
+                                Search Registry
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Query Results Outcomes -->
+                    <div x-show="standardsSearchResults !== null" class="space-y-4" x-cloak>
+                        <div class="flex justify-between items-center px-2">
+                            <span class="text-xs font-semibold text-slate-500" x-text="standardsSearchResults.length + ' matching documents found.'"></span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <template x-for="res in standardsSearchResults" :key="res.filename">
+                                <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-3 shadow-sm animate-in slide-in-from-bottom-2 duration-200">
+                                    <div class="flex justify-between items-start border-b border-slate-100 pb-2.5">
+                                        <div>
+                                            <h4 class="font-display text-sm font-bold text-slate-900" x-text="res.title"></h4>
+                                            <p class="text-[10px] text-slate-455 font-mono mt-0.5" x-text="'File reference: ' + res.filename"></p>
+                                        </div>
+                                        <span class="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600" x-text="'Matches count: ' + res.matches.length"></span>
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <template x-for="match in res.matches" :key="match.line">
+                                            <div class="p-2.5 rounded bg-slate-50 border border-slate-150 font-mono text-[10px] text-slate-700 leading-normal text-left">
+                                                <span class="text-blue-600 font-bold" x-text="'Line ' + match.line + ': '"></span>
+                                                <span x-text="match.text"></span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div x-show="standardsSearchResults.length === 0" class="rounded-xl border border-slate-200 border-dashed bg-slate-100 p-12 text-center shadow-inner" x-cloak>
+                                <p class="text-sm font-bold text-slate-500">No regulatory matches found</p>
+                                <p class="text-xs text-slate-400 mt-1 leading-normal">Try other general keywords like "governance", "oversight", "standards", or "data".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: POLICY COMPARISON EXPLORER -->
+            <div x-show="activeTab === 'compare'" class="space-y-8 animate-in fade-in duration-200" x-cloak>
+                <div class="rounded-xl border border-slate-200 bg-white p-6 space-y-6 shadow-sm">
+                    <h3 class="font-display text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Sovereign Framework Comparison Explorer</h3>
+                    <p class="text-xs text-slate-500 max-w-2xl leading-normal">
+                        Select a target company sector category along with primary and secondary legal frameworks to evaluate differing sovereign mandates, compliance priorities, and validation workflows side-by-side.
+                    </p>
+
+                    <!-- Interactive Select Dropdowns -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2 text-left font-sans">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">1. Company / Niche Category</label>
+                            <select x-model="compareForm.category" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-850 focus:border-blue-600 focus:outline-none text-sm transition-colors font-semibold">
+                                <option value="Healthcare">🏥 Healthcare Operations</option>
+                                <option value="Fintech">💳 Financial Services (Fintech)</option>
+                                <option value="Defense">🛡️ Sovereign & Defense Systems</option>
+                                <option value="SME">💼 General SME / Enterprise</option>
+                                <option value="Education">🎓 Education Tech (EdTech)</option>
+                                <option value="Ecommerce">🛒 E-commerce Platforms</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">2. Primary Framework</label>
+                            <select x-model="compareForm.primary" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-850 focus:border-blue-600 focus:outline-none text-sm transition-colors font-semibold">
+                                <option value="nist">NIST AI RMF (Risk Management Baseline)</option>
+                                <option value="eu">EU AI Act (Harmonized Safety Mandate)</option>
+                                <option value="iso">ISO 42001 (Management Standard)</option>
+                                <option value="dpdp">India DPDP Act (Sovereign Privacy Law)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">3. Secondary Framework</label>
+                            <select x-model="compareForm.secondary" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-850 focus:border-blue-600 focus:outline-none text-sm transition-colors font-semibold">
+                                <option value="nist">NIST AI RMF (Risk Management Baseline)</option>
+                                <option value="eu">EU AI Act (Harmonized Safety Mandate)</option>
+                                <option value="iso">ISO 42001 (Management Standard)</option>
+                                <option value="dpdp">India DPDP Act (Sovereign Privacy Law)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side-by-Side Comparison Panel -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 text-left">
+                    
+                    <!-- Left: Primary Selection Card -->
+                    <div class="rounded-xl border-t-4 border-blue-600 border-x border-b border-slate-200 bg-white p-6 space-y-6 shadow-sm hover:shadow-md transition-all duration-300">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                            <div>
+                                <span class="rounded bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-600 uppercase tracking-wide">PRIMARY FRAMEWORK</span>
+                                <h4 class="font-display text-lg font-bold text-slate-900 mt-1" x-text="getFrameworkTitle(compareForm.primary)"></h4>
+                            </div>
+                        </div>
+
+                        <!-- Mandate -->
+                        <div class="space-y-1">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Sovereign Mandate</span>
+                            <p class="text-sm text-slate-800 leading-relaxed" x-text="getComparisonMetric(compareForm.category, compareForm.primary, 'mandate')"></p>
+                        </div>
+
+                        <!-- Priority -->
+                        <div class="space-y-1">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Governance Priority</span>
+                            <p class="text-sm text-slate-800 leading-relaxed font-semibold text-blue-600" x-text="getComparisonMetric(compareForm.category, compareForm.primary, 'priority')"></p>
+                        </div>
+
+                        <!-- Verification -->
+                        <div class="space-y-1">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Verification Checklist</span>
+                            <p class="text-sm text-slate-800 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-150" x-text="getComparisonMetric(compareForm.category, compareForm.primary, 'verification')"></p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Secondary Selection Card -->
+                    <div class="rounded-xl border-t-4 border-indigo-600 border-x border-b border-slate-200 bg-white p-6 space-y-6 shadow-sm hover:shadow-md transition-all duration-300">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                            <div>
+                                <span class="rounded bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-600 uppercase tracking-wide">SECONDARY FRAMEWORK</span>
+                                <h4 class="font-display text-lg font-bold text-slate-900 mt-1" x-text="getFrameworkTitle(compareForm.secondary)"></h4>
+                            </div>
+                        </div>
+
+                        <!-- Mandate -->
+                        <div class="space-y-1">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Sovereign Mandate</span>
+                            <p class="text-sm text-slate-800 leading-relaxed" x-text="getComparisonMetric(compareForm.category, compareForm.secondary, 'mandate')"></p>
+                        </div>
+
+                        <!-- Priority -->
+                        <div class="space-y-1">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Governance Priority</span>
+                            <p class="text-sm text-slate-800 leading-relaxed font-semibold text-indigo-600" x-text="getComparisonMetric(compareForm.category, compareForm.secondary, 'priority')"></p>
+                        </div>
+
+                        <!-- Verification -->
+                        <div class="space-y-1">
+                            <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Verification Checklist</span>
+                            <p class="text-sm text-slate-800 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-150" x-text="getComparisonMetric(compareForm.category, compareForm.secondary, 'verification')"></p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Comparison Helper Note -->
+                <div class="p-4 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-755 text-center leading-normal">
+                    💡 **Charter Integration Note:** The dynamic generators and checklists inside this compliance workspace utilize safe baseline parameters consolidated directly from these side-by-side matrices.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- Custom Alpine script containing state management -->
+<script>
+function toolsWorkspace() {
+    return {
+        // Auth / portal locks
+        auth: false,
+        authTab: 'login',
+        authError: '',
+        authSuccess: '',
+        currentUser: { username: '', role: '' },
+        selectedPlan: '',
+
+        // Input fields for auth
+        loginForm: { username: '', password: '' },
+        registerForm: { username: '', password: '', role: 'Consultant' },
+
+        // Workspace general state
+        activeTab: 'analyzer',
+        loading: false,
+        
+        // Analyzer state
+        analyzerForm: {
+            company_name: '',
+            niche: 'Healthcare',
+            policy_text: ''
+        },
+        analyzerResults: null,
+
+        // Generator state
+        generatorStep: 1,
+        generatorForm: {
+            company_name: '',
+            niche: 'Healthcare',
+            high_risk_systems: false,
+            model_provenance: 'proprietary',
+            oversight_method: 'hitl',
+            pii_handling: 'minimization',
+            adversarial_test: false
+        },
+        generatedPolicy: '',
+        copyStatus: 'Copy to Clipboard',
+
+        // Standards reference search state
+        standardsSearchQuery: '',
+        standardsSearchResults: null,
+
+        // Comparison Explorer state
+        compareForm: {
+            category: 'Healthcare',
+            primary: 'nist',
+            secondary: 'eu'
+        },
+        comparisonData: {
+            "Healthcare": {
+                description: "AI deployed in clinical decisions, patient diagnostics, healthcare data, or automated treatment steering.",
+                "nist": {
+                    mandate: "High-risk context classification. Requires extensive validation of diagnostic algorithms to prevent clinical model drift.",
+                    priority: "GOVERN: Continuous clinical accuracy reviews and patient outcome safety telemetry.",
+                    verification: "Pre-launch clinical validation sets, adversarial red-teaming of model inputs."
+                },
+                "eu": {
+                    mandate: "High-Risk AI classification (Annex II/III). Direct Article 14 HITL override systems mandatory.",
+                    priority: "Patient transparency disclosures, explainable diagnostic decision tracking logs.",
+                    verification: "CE safety markings, formal conformity assessments, national registry listing."
+                },
+                "iso": {
+                    mandate: "Section 8 system controls: Rigorous management records of medical training sets and validation tests.",
+                    priority: "Comprehensive risk management framework integrated with healthcare ISO 13485.",
+                    verification: "Third-party registrar audits, continuous oversight loops."
+                },
+                "dpdp": {
+                    mandate: "Strict health data classification. Direct automated parental/guardian consent overrides for minors.",
+                    priority: "Patient privacy rights, strict minimization filters, automated deletion options.",
+                    verification: "PII audit trails, Data Protection Officer (DPO) validation checklists."
+                }
+            },
+            "Fintech": {
+                description: "AI used in automated loan approvals, algorithmic trading, financial profiling, or credit checking.",
+                "nist": {
+                    mandate: "Critical audit-readiness map. Requires detailed metrics to identify credit bias or systemic drift.",
+                    priority: "MAP: Deep mapping of socio-economic impacts and algorithm bias validation.",
+                    verification: "Regular statistical disparity audits across demographic categories."
+                },
+                "eu": {
+                    mandate: "High-risk categorization if scoring creditworthiness. Requires strict explainability models.",
+                    priority: "Transparency check: Instant explainability responses detailing loan decision parameters.",
+                    verification: "Article 13 explainability cards, systematic compliance testing."
+                },
+                "iso": {
+                    mandate: "Strict control loops for tracking data collection sources and fine-tuning procedures.",
+                    priority: "Operational registries tracing external API token usage and vendor model drift.",
+                    verification: "Audit trail logging, annual verification reviews."
+                },
+                "dpdp": {
+                    mandate: "Strict financial transaction privacy guidelines. Enforces immediate consent revocation handlers.",
+                    priority: "No retention of profiling data post-transaction, automated data erasure.",
+                    verification: "Active consent registry databases, privacy compliance scans."
+                }
+            },
+            "Defense": {
+                description: "Sovereign AI systems, mission planning, defense diagnostics, autonomous robotics, or threat mapping.",
+                "nist": {
+                    mandate: "National security hardening map. Zero tolerance for model poisoning and prompt manipulation.",
+                    priority: "MEASURE: Rigorous adversarial red-teaming checks and compute cluster isolation.",
+                    verification: "Air-gapped verification nodes, real-time threat telemetry."
+                },
+                "eu": {
+                    mandate: "Exempt from EU AI Act if used strictly for military or national security purposes.",
+                    priority: "Establishment of national sovereign oversight councils to map ethical AI guidelines.",
+                    verification: "Internal military audit review boards, sovereign security gates."
+                },
+                "iso": {
+                    mandate: "Zero-trust model weight tracking. Secure hardware pipeline mapping.",
+                    priority: "Restricted administrative controls mapping exactly who updates model layers.",
+                    verification: "Secure cryptographic signatures on all weights, isolated compute audits."
+                },
+                "dpdp": {
+                    mandate: "Exemptions apply for sovereign security activities, but requires strict boundary logging.",
+                    priority: "Compute infrastructure isolation, sandboxed personal data nodes.",
+                    verification: "Sovereign security agency credential audits."
+                }
+            },
+            "SME": {
+                description: "General enterprise AI tools, corporate chatbots, automated email responses, internal productivity.",
+                "nist": {
+                    mandate: "Flexible risk optimization framework. Promotes AI literacy across employee units.",
+                    priority: "GOVERN: Baseline vendor model registration and secure usage rules.",
+                    verification: "Corporate AI safety seminars, basic access controls."
+                },
+                "eu": {
+                    mandate: "Classified as General Purpose / Low-Risk systems. Basic interaction disclosures apply.",
+                    priority: "Employee notification if interacting with generative AI, basic watermark tags.",
+                    verification: "Self-declaration logs, basic vendor assurance statements."
+                },
+                "iso": {
+                    mandate: "Proportional documentation requirements mapping baseline operational parameters.",
+                    priority: "Simplified risk register mapping active external API vendor integrations.",
+                    verification: "Internal compliance officer validation checklists."
+                },
+                "dpdp": {
+                    mandate: "Enforces basic data fiduciary rules. Patient/user consent must be clear and specific.",
+                    priority: "Baseline privacy policies mapping all customer data touchpoints.",
+                    verification: "Standard customer consent disclaimers on interfaces."
+                }
+            },
+            "Education": {
+                description: "AI in student grading systems, personalized virtual tutoring, automated exam proctoring.",
+                "nist": {
+                    mandate: "Socio-economic cognitive map. Enforces accuracy validation to prevent educational bias.",
+                    priority: "MAP: Rigorous verification of educational scoring metrics and student profiling.",
+                    verification: "Quarterly bias analysis across varied student background datasets."
+                },
+                "eu": {
+                    mandate: "High-risk categorization if evaluating students or automated proctoring (Annex III).",
+                    priority: "Article 14 override controls to allow human faculty to appeal and reverse grades.",
+                    verification: "Conformity assessment verification logs, national registry records."
+                },
+                "iso": {
+                    mandate: "Management controls tracking student data access rights and model fine-tuning loops.",
+                    priority: "Employee/faculty steering guidelines, rigorous evaluation logs.",
+                    verification: "Annual audit verification, documentation logs."
+                },
+                "dpdp": {
+                    mandate: "Strict child data protection rules. Direct parent/guardian consent handlers are mandatory.",
+                    priority: "Erasure of all student profiling logs upon course completion.",
+                    verification: "Parental consent verification pipelines, DPO checkouts."
+                }
+            },
+            "Ecommerce": {
+                description: "AI recommendation engines, search queries, customer support chatbots, dynamic pricing.",
+                "nist": {
+                    mandate: "Consumer trust mapping. Enforces validation to prevent unfair dynamic pricing biases.",
+                    priority: "MEASURE: Telemetry tracking recommendation drift and user review sentiment.",
+                    verification: "Pre-launch Dynamic pricing simulations, bias monitoring."
+                },
+                "eu": {
+                    mandate: "Low-risk General Purpose AI system. Requires clear interaction disclaimers for chatbots.",
+                    priority: "User warning popup confirming chat interaction runs on a synthetic model.",
+                    verification: "Self-declared compliance checkmarks, transparency tags."
+                },
+                "iso": {
+                    mandate: "Streamlined records detailing customer recommendation dataset sources.",
+                    priority: "Vendor API key tracking and dynamic pricing safety boundaries.",
+                    verification: "Internal compliance checklists, weekly drift tests."
+                },
+                "dpdp": {
+                    mandate: "Enforces customer purchase data privacy. Direct opt-out options must be easily accessible.",
+                    priority: "Automated erasure of historical browsing behavior upon customer request.",
+                    verification: "Consent database tracking, active privacy testing."
+                }
+            }
+        },
+
+        // Self-Assessment checklists models
+        checklist: {
+            nist: [
+                { id: 'n1', title: 'Formal AI Steering Roles Defined', desc: 'Designate specific officers or steering committees to oversee automated algorithm deployments.', checked: false, remediation: 'Create a formal AI steering charter identifying primary corporate risk owners.' },
+                { id: 'n2', title: 'Context Classification & Categorization', desc: 'Document model details, targeted user base, operating niche, and system dependencies.', checked: false, remediation: 'Establish a central model registry cataloging dependencies, frameworks, and operational context.' },
+                { id: 'n3', title: 'Independent Validation Verification', desc: 'Test system accuracy, reliability, and bias indexes before moving systems to production.', checked: false, remediation: 'Define formal validation gates and run pre-release evaluations.' },
+                { id: 'n4', title: 'Active Risk Red-Teaming Controls', desc: 'Perform adversarial security checking against model theft and potential prompt poisoning.', checked: false, remediation: 'Set up strict prompt filtration gateways and schedule quarterly vulnerability reviews.' }
+            ],
+            eu: [
+                { id: 'e1', title: 'AI System Interactivity Disclosure', desc: 'Explicitly inform user base when they are interacting with generative synthetic content.', checked: false, remediation: 'Add visual prompts and model interaction disclaimers in user interfaces.' },
+                { id: 'e2', title: 'Explainable AI Model Cards Provided', desc: 'Maintain technical documentation outlining hyperparameters and training set statistics.', checked: false, remediation: 'Synthesize standard technical model cards summarizing model weights and train details.' },
+                { id: 'e3', title: 'HITL Intervention Handlers Configured', desc: 'Enable quick overrides and emergency abort capabilities to human operational staff.', checked: false, remediation: 'Configure user interfaces with emergency system interrupt override triggers.' },
+                { id: 'e4', title: 'Copyright Ingestion Checklists Enforced', desc: 'Implement legal copyright filters on training corpus to block unlicensed protected assets.', checked: false, remediation: 'Run training corpus checks and redact copyrighted materials before indexing.' }
+            ]
+        },
+
+        // --------------------------------------------------------
+        // METHODS
+        // --------------------------------------------------------
+
+        // Fetch auth status from Flask Session
+        checkAuthStatus() {
+            this.loading = true;
+            fetch('/api/auth/status')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.authenticated) {
+                        this.auth = true;
+                        this.currentUser = data.user;
+                    } else {
+                        this.auth = false;
+                    }
+                })
+                .catch(() => {
+                    this.auth = false;
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
+
+        // Select a Plan Tier Card & Scroll Down
+        selectTier(planName) {
+            this.selectedPlan = planName;
+            this.authTab = 'register';
+            this.authError = '';
+            this.authSuccess = `Plan Selected: ${planName}. Complete your secure registration profile below to unlock the workspace.`;
+            
+            // Smooth Scroll to Auth Form Card
+            const container = document.getElementById('authContainer');
+            if (container) {
+                container.scrollIntoView({ behavior: 'smooth' });
+                // Focus username input field
+                setTimeout(() => {
+                    const el = document.getElementById('regUsername');
+                    if (el) el.focus();
+                }, 800);
+            }
+        },
+
+        // Authenticate login credentials
+        handleLogin() {
+            this.loading = true;
+            this.authError = '';
+            this.authSuccess = '';
+            fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(this.loginForm)
+            })
+            .then(res => {
+                if (res.status === 200) {
+                    return res.json().then(data => {
+                        this.auth = true;
+                        this.currentUser = data.user;
+                        this.loginForm = { username: '', password: '' };
+                        // Reset scroll to top of workspace
+                        window.scrollTo({ top: 300, behavior: 'smooth' });
+                    });
+                } else {
+                    return res.json().then(data => {
+                        this.authError = data.message || 'Login failed.';
+                    });
+                }
+            })
+            .catch(() => {
+                this.authError = 'Server connection error occurred.';
+            })
+            .finally(() => {
+                this.loading = false;
+            });
+        },
+
+        // Register consultant credentials
+        handleRegister() {
+            this.loading = true;
+            this.authError = '';
+            this.authSuccess = '';
+            
+            fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: this.registerForm.username,
+                    password: this.registerForm.password,
+                    role: this.registerForm.role
+                })
+            })
+            .then(res => {
+                return res.json().then(data => {
+                    if (res.status === 201 || res.status === 200) {
+                        this.authSuccess = `Successfully registered account! Please sign in using your credentials.`;
+                        this.authTab = 'login';
+                        this.loginForm.username = this.registerForm.username;
+                        this.registerForm = { username: '', password: '', role: 'Consultant' };
+                    } else {
+                        this.authError = data.message || 'Registration failed.';
+                    }
+                });
+            })
+            .catch(() => {
+                this.authError = 'Registration failed. Backend is offline.';
+            })
+            .finally(() => {
+                this.loading = false;
+            });
+        },
+
+        // Log out user
+        handleLogout() {
+            this.loading = true;
+            fetch('/api/auth/logout', { method: 'POST' })
+                .then(() => {
+                    this.auth = false;
+                    this.currentUser = { username: '', role: '' };
+                    this.analyzerResults = null;
+                    this.generatedPolicy = '';
+                    this.standardsSearchResults = null;
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
+
+        // PRE-FILL SAMPLE POLICY FOR QUICK EVALUATING DEMO
+        loadSamplePolicy() {
+            this.analyzerForm.company_name = 'Zenith Robotics';
+            this.analyzerForm.niche = 'Healthcare';
+            this.analyzerForm.policy_text = `Title: Zenith Robotics AI Governance Charter\n\n1. Purpose\nZenith Robotics is committed to developing autonomous medical robotic platforms that govern surgical activities securely. Our roles are managed, and we map general operational context for clinics.\n\n2. Transparency & Disclosures\nWe prioritize transparency by providing detailed technical specifications to doctors. However, we do not currently provide model cards detailing precise hyperparameter weights or automated inter-activity disclosures to surgical patients.\n\n3. Human Intervention & Oversight\nOur platforms enforce basic human oversight through physical stop buttons. We are designing software-based human-in-the-loop override dashboards and escalation triggers, but they are not fully active.\n\n4. Data Ingestion Safeguards\nPatient data privacy is critical. We minimize PII when possible, though our core dataset copyright compliance filters and consent models remain in active testing.\n\n5. Adversarial Defenses\nWe run simple cybersecurity prompt injection filters to prevent prompt-injection attacks on standard interfaces.`;
+        },
+
+        // LOCAL FILE UPLOAD AND CLIENT-SIDE PARSING
+        handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const text = e.target.result;
+                if (file.name.endsWith('.json')) {
+                    try {
+                        const parsed = JSON.parse(text);
+                        if (parsed.content) {
+                            this.analyzerForm.policy_text = parsed.content;
+                            if (parsed.title) {
+                                this.analyzerForm.company_name = parsed.title.replace('Title: ', '').trim();
+                            }
+                        } else {
+                            this.analyzerForm.policy_text = JSON.stringify(parsed, null, 2);
+                        }
+                    } catch (err) {
+                        this.analyzerForm.policy_text = text;
+                    }
+                } else {
+                    this.analyzerForm.policy_text = text;
+                }
+            };
+            reader.readAsText(file);
+        },
+
+        // Call the REST API gap analyzer
+        runPolicyAnalysis() {
+            if (!this.analyzerForm.company_name) {
+                alert('Please provide a company name.');
+                return;
+            }
+            if (!this.analyzerForm.policy_text) {
+                alert('Please enter your policy text to scan.');
+                return;
+            }
+
+            this.loading = true;
+            fetch('/api/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(this.analyzerForm)
+            })
+            .then(res => {
+                if (res.status === 200) {
+                    res.json().then(data => {
+                        this.analyzerResults = data.analysis;
+                    });
+                } else {
+                    alert('Failed to analyze policy document.');
+                }
+            })
+            .catch(() => {
+                alert('Error connecting to analyzer backend.');
+            })
+            .finally(() => {
+                this.loading = false;
+            });
+        },
+
+        // Clean industry manual newline tags
+        cleanIndustryManual(text) {
+            if (!text) return '';
+            return text.replace(/\n/g, '<br/>');
+        },
+
+        // Download ReportLab Executive PDF dynamically
+        downloadPDFReport() {
+            if (!this.analyzerResults) return;
+            const company = this.analyzerResults.company_name;
+            window.location.href = `/api/reports/download/${encodeURIComponent(company)}`;
+        },
+
+        // --------------------------------------------------------
+        // POLICY DRAFT GENERATOR SYNTHESIS ENGINE (Client-Side Prompt Compiler)
+        // --------------------------------------------------------
+        compileAIDraftPolicy() {
+            if (!this.generatorForm.company_name) {
+                alert('Please enter a company name.');
+                return;
+            }
+
+            this.loading = true;
+            setTimeout(() => {
+                const name = this.generatorForm.company_name;
+                const niche = this.generatorForm.niche;
+                const highRisk = this.generatorForm.high_risk_systems;
+                const prov = this.generatorForm.model_provenance;
+                const oversight = this.generatorForm.oversight_method;
+                const pii = this.generatorForm.pii_handling;
+                const redteam = this.generatorForm.adversarial_test;
+
+                // Synthesize custom Markdown Policy Document
+                let doc = `Title: ${name} Corporate AI Governance Policy Charter\n`;
+                doc += `======================================================\n`;
+                doc += `Framework Alignments: EU AI Act, NIST AI RMF, ISO 42001, India DPDP\n`;
+                doc += `Sectors Scope: ${niche} Operations | Date: 2026-05-29\n\n`;
+                
+                doc += `1. OBJECTIVES & STEERING COMMITTEE GOVERNANCE\n`;
+                doc += `-----------------------------------------------\n`;
+                doc += `This charter establishes strict governance rules for AI systems utilized at ${name}.\n`;
+                doc += `We officially establish an AI Steering Committee to govern accountability, designate roles,\n`;
+                doc += `and oversee risk management structures mapped to the ${niche} ecosystem.\n\n`;
+
+                doc += `2. OPERATIONAL ARCHITECTURE & MODEL PROVENANCE\n`;
+                doc += `------------------------------------------------\n`;
+                if (prov === 'proprietary') {
+                    doc += `We maintain complete sovereign ownership of our training models. All weights, metrics, and\n`;
+                    doc += `explainability logs are owned and validated internally to ensure total safety compliance.\n`;
+                } else if (prov === 'fine-tuned') {
+                    doc += `We utilize open-source foundational models (e.g. Llama, Mistral) fine-tuned on custom corporate corpuses.\n`;
+                    doc += `Regular technical evaluations are mapped to verify that fine-tuning biases are mitigated.\n`;
+                } else {
+                    doc += `We utilize commercial foundation APIs (OpenAI, Anthropic, Gemini) with proxy tokenization layers.\n`;
+                    doc += `No raw customer data is transferred directly to third-party providers without encapsulation.\n`;
+                }
+                
+                if (highRisk) {
+                    doc += `\n*SPECIAL RISK DISCLOSURE:* Since ${name} operates high-risk applications (e.g. biometrics, credit,\n`;
+                    doc += `or diagnostics), strict Article 14 EU AI Act compliance checks are mandatory across all pipelines.\n`;
+                } else {
+                    doc += `\n*GENERAL PURPOSE AI DESIGN:* The operations are classified as low-risk general purpose applications.\n`;
+                }
+                doc += `\n`;
+
+                doc += `3. HUMAN OVERSIGHT & EMERGENCY OVERRIDES (HITL)\n`;
+                doc += `-------------------------------------------------\n`;
+                if (oversight === 'hitl') {
+                    doc += `To meet EU AI Act Article 14 constraints, we deploy an active Human-In-The-Loop (HITL) interface.\n`;
+                    doc += `Critical automated decisions require two-factor authenticated human authorization and override consent.\n`;
+                    doc += `Escalation override logs are maintained for technical tracking.\n`;
+                } else if (oversight === 'hotl') {
+                    doc += `We enforce Human-On-The-Loop (HOTL) telemetry. Audit personnel conduct daily dashboard reviews\n`;
+                    doc += `to monitor system metrics, evaluate outcomes, and run override commands on active processes.\n`;
+                } else {
+                    doc += `Our systems enforce automated fail-safe threshold abort controls. If drift metrics exceed predefined limits,\n`;
+                    doc += `the model is terminated automatically by local triggers.\n`;
+                }
+                doc += `\n`;
+
+                doc += `4. DATA GOVERNANCE & PRIVACY COMPLIANCE\n`;
+                doc += `----------------------------------------\n`;
+                if (pii === 'minimization') {
+                    doc += `We deploy automated redaction filters on all ingestion channels to eliminate PII (Personally Identifiable Information)\n`;
+                    doc += `prior to storing datasets, strictly conforming to the India DPDP and GDPR minimization mandates.\n`;
+                } else if (pii === 'encryption') {
+                    doc += `Ingested records are encapsulated in zero-trust symmetric encryption vaults. Model access runs strictly via\n`;
+                    doc += `secure cryptographic vectors.\n`;
+                } else {
+                    doc += `Corporate operations enforce third-party custodial tokenization. No patient or customer data is mapped directly.\n`;
+                }
+                doc += `\n`;
+
+                doc += `5. SYSTEM CYBERSECURITY & RED-TEAMING\n`;
+                doc += `--------------------------------------\n`;
+                if (redteam) {
+                    doc += `Zenith systems implement OWASP Top 10 GenAI prompt injection firewalls. Pre-launch adversarial red-teaming checks\n`;
+                    doc += `and prompt injection sanitizers scan interfaces daily to safeguard against prompt injection vectors.\n`;
+                } else {
+                    doc += `Standard security protocols are mapped. Future iterations will adopt active red-teaming pipelines.\n`;
+                }
+                doc += `\n`;
+
+                doc += `6. ISO 42001 & COMPLIANCE METADATA RECORDING\n`;
+                doc += `---------------------------------------------\n`;
+                doc += `To ensure compliance with ISO 42001 management rules, we generate standardized model cards detailing\n`;
+                doc += `training set sizes, prompt parameters, and algorithmic accuracy scores.\n`;
+                doc += `This charter acts as the primary legal blueprint for safe corporate AI deployment.`;
+
+                this.generatedPolicy = doc;
+                this.loading = false;
+            }, 1000);
+        },
+
+        // Copy generated policy draft
+        copyGeneratedPolicyToClipboard() {
+            navigator.clipboard.writeText(this.generatedPolicy);
+            this.copyStatus = '✓ Copied!';
+            setTimeout(() => { this.copyStatus = 'Copy to Clipboard'; }, 2000);
+        },
+
+        // Inject compiled policy text directly to Analyzer tab
+        injectDraftToAnalyzer() {
+            this.analyzerForm.company_name = this.generatorForm.company_name;
+            this.analyzerForm.niche = this.generatorForm.niche;
+            this.analyzerForm.policy_text = this.generatedPolicy;
+            this.activeTab = 'analyzer';
+            // Scroll to top of analyzer tab
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        },
+
+        // --------------------------------------------------------
+        // TAB 3: SELF-ASSESSMENT CHECKLIST COMPLIANCE METHODS
+        // --------------------------------------------------------
+        calculateChecklistReadiness() {
+            const nistItems = this.checklist.nist;
+            const euItems = this.checklist.eu;
+            const total = nistItems.length + euItems.length;
+            const checked = nistItems.filter(x => x.checked).length + euItems.filter(x => x.checked).length;
+            return Math.round((checked / total) * 100);
+        },
+
+        getChecklistRemediations() {
+            const list = [];
+            this.checklist.nist.forEach(x => { if (!x.checked) list.push(x); });
+            this.checklist.eu.forEach(x => { if (!x.checked) list.push(x); });
+            return list;
+        },
+
+        // --------------------------------------------------------
+        // TAB 4: STANDARDS REFERENCE SEARCH METHODS
+        // --------------------------------------------------------
+        searchStandardsRepository() {
+            if (!this.standardsSearchQuery) {
+                alert('Please enter a query term.');
+                return;
+            }
+            this.loading = true;
+            fetch(`/api/policies/search?q=${encodeURIComponent(this.standardsSearchQuery)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        this.standardsSearchResults = data.results;
+                    } else {
+                        alert('Search failed.');
+                    }
+                })
+                .catch(() => {
+                    alert('Error connecting to search registry.');
+                })
+                .finally(() => {
+                    this.loading = false;
+                });
+        },
+
+        getFrameworkTitle(code) {
+            const map = {
+                'nist': 'NIST AI RMF (Risk Management Framework)',
+                'eu': 'EU AI Act (Harmonized Safety Mandate)',
+                'iso': 'ISO 42001 (Information Management Standard)',
+                'dpdp': 'India DPDP Act (Sovereign Privacy Law)'
+            };
+            return map[code] || code;
+        },
+
+        getComparisonMetric(category, framework, field) {
+            if (!this.comparisonData[category]) return 'N/A';
+            if (!this.comparisonData[category][framework]) return 'N/A';
+            return this.comparisonData[category][framework][field] || 'N/A';
+        }
+    }
+}
+</script>
+{% endblock %}

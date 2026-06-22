@@ -1,0 +1,493 @@
+# =============================================================================
+# Atlas AI Enterprise GRC — Kubernetes Deployment Blueprint
+# Standards: SOC 2 Type II · ISO 27001 · Highly Available Microservices
+# =============================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: atlasai-grc
+---
+# ── ConfigMap: Non-sensitive Global Variables ────────────────────────────────
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grc-config
+  namespace: atlasai-grc
+data:
+  POSTGRES_DB: "autopilot_db"
+  POSTGRES_USER: "postgres"
+  AUTOPILOT_DB_USER: "autopilot_user"
+  FLASK_PORT: "5001"
+  FASTAPI_PORT: "8080"
+  JWT_ALGORITHM: "HS256"
+  JWT_EXPIRE_MINUTES: "60"
+---
+# ── Secrets: Sensitive Credentials (Base64 Encoded placeholders) ──────────────
+apiVersion: v1
+kind: Secret
+metadata:
+  name: grc-secrets
+  namespace: atlasai-grc
+type: Opaque
+data:
+  # Base64 encoded values: echo -n 'my-secret-value' | base64
+  POSTGRES_PASSWORD: "cG9zdGdyZXMxMjM="  # postgres123
+  AUTOPILOT_DB_PASSWORD: "YXV0b3BpbG90X3Bhc3MxMjM="  # autopilot_pass123
+  REDIS_PASSWORD: "cmVkaXNfcGFzc3dvcmQxMjM="  # redis_password123
+  FLASK_SECRET_KEY: "Zmxhc2tfc2VjcmV0X2tleV8xMjM="  # flask_secret_key_123
+  JWT_SECRET: "and0X3NlY3JldF9rZXlfMTIzXzMyX2NoYXI="  # jwt_secret_key_123_32_char
+  OPENAI_API_KEY: ""
+---
+# ── Persistent Volume Claim: PostgreSQL Storage ───────────────────────────────
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: atlasai-grc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+# ── PostgreSQL Service ────────────────────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: atlasai-grc
+spec:
+  ports:
+    - port: 5432
+  selector:
+    app: postgres
+  clusterIP: None  # Headless Service for StatefulSet/Direct resolution
+---
+# ── PostgreSQL Deployment ─────────────────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: atlasai-grc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: grc-config
+                  key: POSTGRES_DB
+            - name: POSTGRES_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: grc-config
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grc-secrets
+                  key: POSTGRES_PASSWORD
+          ports:
+            - containerPort: 5432
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+            requests:
+              cpu: "250m"
+              memory: 256Mi
+          volumeMounts:
+            - name: postgres-storage
+              mountPath: /var/lib/postgresql/data
+          securityContext:
+            runAsUser: 70  # postgres user UID
+            allowPrivilegeEscalation: false
+          livenessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres", "-d", "autopilot_db"]
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres", "-d", "autopilot_db"]
+            initialDelaySeconds: 15
+            periodSeconds: 5
+      volumes:
+        - name: postgres-storage
+          persistentVolumeClaim:
+            claimName: postgres-pvc
+---
+# ── Redis Service ─────────────────────────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: atlasai-grc
+spec:
+  ports:
+    - port: 6379
+  selector:
+    app: redis
+---
+# ── Redis Deployment ──────────────────────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: atlasai-grc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          args: ["redis-server", "--requirepass", "$(REDIS_PASSWORD)"]
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grc-secrets
+                  key: REDIS_PASSWORD
+          ports:
+            - containerPort: 6379
+          resources:
+            limits:
+              cpu: "500m"
+              memory: 512Mi
+            requests:
+              cpu: "100m"
+              memory: 128Mi
+          livenessProbe:
+            exec:
+              command: ["redis-cli", "-a", "$(REDIS_PASSWORD)", "ping"]
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+# ── FastAPI Autopilot Service ─────────────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-autopilot
+  namespace: atlasai-grc
+spec:
+  ports:
+    - port: 8080
+      targetPort: 8080
+  selector:
+    app: fastapi-autopilot
+---
+# ── FastAPI Autopilot Deployment ──────────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-autopilot
+  namespace: atlasai-grc
+spec:
+  replicas: 2  # High-Availability scaling
+  selector:
+    matchLabels:
+      app: fastapi-autopilot
+  template:
+    metadata:
+      labels:
+        app: fastapi-autopilot
+    spec:
+      containers:
+        - name: autopilot
+          image: atlasai/fastapi-autopilot:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://$(AUTOPILOT_DB_USER):$(AUTOPILOT_DB_PASSWORD)@postgres:5432/$(POSTGRES_DB)"
+            - name: AUTOPILOT_DB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: grc-config
+                  key: AUTOPILOT_DB_USER
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: grc-config
+                  key: POSTGRES_DB
+            - name: AUTOPILOT_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grc-secrets
+                  key: AUTOPILOT_DB_PASSWORD
+            - name: REDIS_URL
+              value: "redis://:$(REDIS_PASSWORD)@redis:6379/1"
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grc-secrets
+                  key: REDIS_PASSWORD
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: grc-secrets
+                  key: JWT_SECRET
+            - name: JWT_ALGORITHM
+              valueFrom:
+                configMapKeyRef:
+                  name: grc-config
+                  key: JWT_ALGORITHM
+            - name: ACCESS_TOKEN_EXPIRE_MINUTES
+              valueFrom:
+                configMapKeyRef:
+                  name: grc-config
+                  key: JWT_EXPIRE_MINUTES
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: grc-secrets
+                  key: OPENAI_API_KEY
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+            requests:
+              cpu: "250m"
+              memory: 256Mi
+          securityContext:
+            runAsUser: 1001
+            runAsGroup: 1001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false  # Change to true if no local logs are written
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+# ── Flask Gateway Service ─────────────────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-gateway
+  namespace: atlasai-grc
+spec:
+  ports:
+    - port: 5001
+      targetPort: 5001
+  selector:
+    app: flask-gateway
+---
+# ── Flask Gateway Deployment ──────────────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-gateway
+  namespace: atlasai-grc
+spec:
+  replicas: 2  # High-Availability scaling
+  selector:
+    matchLabels:
+      app: flask-gateway
+  template:
+    metadata:
+      labels:
+        app: flask-gateway
+    spec:
+      containers:
+        - name: flask
+          image: atlasai/flask-gateway:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)"
+            - name: POSTGRES_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: grc-config
+                  key: POSTGRES_USER
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: grc-config
+                  key: POSTGRES_DB
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grc-secrets
+                  key: POSTGRES_PASSWORD
+            - name: REDIS_URL
+              value: "redis://:$(REDIS_PASSWORD)@redis:6379/0"
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grc-secrets
+                  key: REDIS_PASSWORD
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: grc-secrets
+                  key: FLASK_SECRET_KEY
+          ports:
+            - containerPort: 5001
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+            requests:
+              cpu: "250m"
+              memory: 256Mi
+          securityContext:
+            runAsUser: 1001  # Matches the non-root user in Dockerfile
+            allowPrivilegeEscalation: false
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 5001
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 5001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+# ── Nginx Service (Ingress Gateway) ───────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-ingress
+  namespace: atlasai-grc
+spec:
+  type: LoadBalancer  # Public-facing endpoint
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+    - name: https
+      port: 443
+      targetPort: 443
+  selector:
+    app: nginx-ingress
+---
+# ── Nginx Ingress Deployment ──────────────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-ingress
+  namespace: atlasai-grc
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-ingress
+  template:
+    metadata:
+      labels:
+        app: nginx-ingress
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+            - containerPort: 443
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d
+            - name: tls-certs
+              mountPath: /etc/nginx/certs
+              readOnly: true
+          resources:
+            limits:
+              cpu: "500m"
+              memory: 512Mi
+            requests:
+              cpu: "100m"
+              memory: 128Mi
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: nginx-config-files
+        - name: tls-certs
+          secret:
+            secretName: nginx-tls-secret
+---
+# ── Nginx Configuration ConfigMap ─────────────────────────────────────────────
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config-files
+  namespace: atlasai-grc
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+        return 301 https://$host$request_uri;
+    }
+
+    server {
+        listen 443 ssl http2;
+        server_name _;
+
+        ssl_certificate     /etc/nginx/certs/tls.crt;
+        ssl_certificate_key /etc/nginx/certs/tls.key;
+        ssl_protocols       TLSv1.2 TLSv1.3;
+        ssl_ciphers         HIGH:!aNULL:!MD5;
+        ssl_prefer_server_ciphers on;
+
+        # Security headers
+        add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+        add_header X-Frame-Options            "SAMEORIGIN"   always;
+        add_header X-Content-Type-Options     "nosniff"      always;
+        add_header Referrer-Policy           "strict-origin-when-cross-origin" always;
+
+        client_max_body_size 25M;
+
+        # Proxy to Flask
+        location / {
+            proxy_pass         http://flask-gateway:5001;
+            proxy_set_header   Host              $host;
+            proxy_set_header   X-Real-IP         $remote_addr;
+            proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+            proxy_set_header   X-Forwarded-Proto $scheme;
+        }
+
+        # Proxy to FastAPI
+        location /api/v1/ {
+            proxy_pass         http://fastapi-autopilot:8080;
+            proxy_set_header   Host              $host;
+            proxy_set_header   X-Real-IP         $remote_addr;
+            proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+            proxy_set_header   X-Forwarded-Proto $scheme;
+        }
+
+        location /health {
+            return 200 'healthy';
+            add_header Content-Type text/plain;
+        }
+    }

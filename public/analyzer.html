@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policy Analyzer | Atlas AI Enterprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/auth_guard.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0a0f1e;--navy2:#0f172a;--navy3:#1e293b;--gold:#f59e0b;--gold2:#b45309;--slate:#94a3b8;--light:#e2e8f0;--green:#10b981;--red:#ef4444;--orange:#f97316}
+body{font-family:Inter,sans-serif;background:var(--navy);color:var(--light);min-height:100vh;display:flex;flex-direction:column}
+nav{background:var(--navy2);border-bottom:2px solid var(--gold2);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.brand{font-size:1.3rem;font-weight:800;color:#fff;text-decoration:none}.brand span{color:var(--gold)}
+.nav-links a{color:var(--slate);text-decoration:none;margin-left:1.5rem;font-size:.85rem;font-weight:600;letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem;width:100%}
+.content-wrapper{flex:1}
+section{padding:4rem 0}
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:.5rem}
+.section-title{font-size:2rem;font-weight:800;color:#fff;margin-bottom:.75rem}
+.section-sub{color:var(--slate);font-size:.95rem;line-height:1.7;margin-bottom:2.5rem;max-width:600px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.card{background:var(--navy2);border:1px solid var(--navy3);border-radius:12px;padding:1.5rem;transition:border-color .2s}
+.card:hover{border-color:var(--gold2)}
+.score-card{background:var(--navy2);border:1px solid var(--navy3);border-radius:12px;padding:1.25rem;text-align:center}
+.score-num{font-size:2.75rem;font-weight:900;line-height:1}
+.score-label{font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate);margin-top:.25rem}
+.score-fw{font-size:.75rem;color:#475569;margin-top:.25rem}
+.score-bar{height:6px;background:var(--navy3);border-radius:3px;margin-top:.875rem}
+.score-bar-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.pill{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .75rem;border-radius:20px;font-size:.75rem;font-weight:700;margin:.2rem}
+.pill-pass{background:#064e3b;color:#34d399}
+.pill-partial{background:#451a03;color:var(--gold)}
+.pill-fail{background:#450a0a;color:#f87171}
+.gap-item{border-left:3px solid var(--red);background:var(--navy2);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-bottom:.75rem}
+.gap-item.High{border-color:var(--orange)}
+.gap-item.Medium{border-color:var(--gold)}
+.gap-item.Low{border-color:var(--green)}
+.gap-sev{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--slate);margin-bottom:.25rem}
+.gap-name{font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+.gap-desc{font-size:.8rem;color:var(--slate);line-height:1.5}
+.gap-rem{font-size:.8rem;color:var(--gold);margin-top:.4rem;font-style:italic}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--slate);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.5px}
+.form-control{width:100%;background:var(--navy2);border:1px solid var(--navy3);color:var(--light);padding:.75rem 1rem;border-radius:8px;font-size:.9rem;font-family:Inter,sans-serif;transition:border-color .2s}
+.form-control:focus{outline:none;border-color:var(--gold2)}
+textarea.form-control{min-height:200px;resize:vertical}
+select.form-control option{background:var(--navy2)}
+.slider-wrap{display:grid;grid-template-columns:1fr;gap:1rem}
+.slider-row{display:flex;align-items:center;gap:1rem}
+.slider-row label{flex:1;font-size:.8rem;color:var(--slate)}
+.slider-row input[type=range]{flex:2;accent-color:var(--gold)}
+.slider-row .val{font-size:.875rem;font-weight:700;color:var(--gold);width:2.5rem;text-align:right}
+.btn{padding:.875rem 2rem;border-radius:8px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;text-decoration:none;letter-spacing:.3px;transition:all .2s;display:inline-block;text-align:center}
+.btn-primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(180,83,9,.4)}
+.btn-outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+.btn-outline:hover{background:rgba(245,158,11,.1)}
+.divider{border:none;border-top:1px solid var(--navy3);margin:2.5rem 0}
+#results{display:none}
+.loading{display:none;text-align:center;padding:3rem;color:var(--slate)}
+.spinner{width:40px;height:40px;border:3px solid var(--navy3);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{background:var(--navy2);border-top:1px solid var(--navy3);padding:2rem;text-align:center;color:#475569;font-size:.8rem}
+@media(max-width:768px){
+  .grid-2,.grid-4{grid-template-columns:1fr}
+  nav{flex-direction:column;gap:.75rem;text-align:center}
+  .nav-links a{margin:0 .5rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="brand">🎓 Atlas <span>AI</span> Enterprise</a>
+  <div class="nav-links" style="display:flex;align-items:center">
+    <a href="/">Home</a>
+    <a href="/analyzer.html" class="active">Analyzer</a>
+    <a href="/standards.html">Standards</a>
+    <a href="/remediation.html">Remediation Portal</a>
+    <a href="/dashboard.html">GRC Dashboard</a>
+    <a href="/governance.html">Model Governance</a>
+    <span id="navOrg" style="display:none;margin-left:1.5rem;font-size:0.75rem;font-weight:700;color:var(--gold);background:var(--navy3);padding:0.3rem 0.6rem;border-radius:4px">...</span>
+    <a id="navLogout" href="#" onclick="handleLogout(event)" style="display:none;color:var(--red);margin-left:1rem;font-size:0.8rem">Logout</a>
+  </div>
+</nav>
+
+<div class="content-wrapper">
+  <section>
+    <div class="container">
+      <div class="section-label">Audit Engine</div>
+      <div class="section-title">Audit Your Corporate AI Policy</div>
+      <p class="section-sub">Select your company category, input operational capability sliders, and submit text to verify compliance.</p>
+
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <label>Company Name</label>
+            <input class="form-control" id="entityName" value="GoldSettle MFS Ltd">
+          </div>
+          <div class="form-group">
+            <label>Company Category / Industry</label>
+            <select class="form-control" id="industry">
+              <option value="Fintech">Fintech & Financial Services</option>
+              <option value="Medical">Healthcare & Medical Tech</option>
+              <option value="E-Commerce">E-Commerce & Retail</option>
+              <option value="HR">HR & Recruitment Tech</option>
+              <option value="SaaS">Tech SaaS & software development</option>
+              <option value="Manufacturing">Manufacturing & Robotics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Compliance Target Framework</label>
+            <select class="form-control" id="benchmark">
+              <option>ISO 42001</option>
+              <option>EU AI Act</option>
+              <option>NIST AI RMF</option>
+              <option>Umeå Human-Centric AI</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Company Operational Capabilities</label>
+            <div class="slider-wrap">
+              <div class="slider-row"><label>Compliance Budget</label><input type="range" id="capEcon" min="0" max="100" value="45" oninput="document.getElementById('vEcon').textContent=this.value"><span class="val" id="vEcon">45</span></div>
+              <div class="slider-row"><label>Internal Tech Talent</label><input type="range" id="capComp" min="0" max="100" value="60" oninput="document.getElementById('vComp').textContent=this.value"><span class="val" id="vComp">60</span></div>
+              <div class="slider-row"><label>Hosting Sovereignty</label><input type="range" id="capTal" min="0" max="100" value="50" oninput="document.getElementById('vTal').textContent=this.value"><span class="val" id="vTal">50</span></div>
+              <div class="slider-row"><label>Legal / Team Integrity</label><input type="range" id="capGov" min="0" max="100" value="55" oninput="document.getElementById('vGov').textContent=this.value"><span class="val" id="vGov">55</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label>Paste Company AI Policy Document / Code of Conduct</label>
+            <textarea class="form-control" id="policyText">Our company uses automated credit scoring algorithms. We host our data in regional clouds but lack formal ISO 42001 management documentation. We do not support explainable AI model cards or human-in-the-loop audit overrides on credit decisions.</textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;margin-top:.5rem;padding:1rem" onclick="runAnalysis()">⚡ Run Enterprise Compliance Audit</button>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Executing Corporate Compliance Audit...</p>
+      </div>
+
+      <!-- Results -->
+      <div id="results">
+        <hr class="divider">
+        
+        <!-- Cryptographic Audit Trail -->
+        <div style="background:var(--navy2);border:1px solid var(--navy3);border-left:4px solid var(--gold);padding:1.25rem;border-radius:8px;margin-bottom:2rem;font-size:0.85rem">
+          <h4 style="color:#fff;margin-bottom:0.4rem;font-weight:700">🛡️ Cryptographic Compliance Registry (SHA-256)</h4>
+          <div>Policy Signature: <span style="font-family:monospace;color:var(--gold);word-break:break-all" id="policyHash"></span></div>
+          <div style="margin-top:0.25rem;color:var(--slate)">Registered On: <span id="auditTimestamp"></span></div>
+        </div>
+
+        <div class="section-label">Layer 1: Corporate Standards Checklist</div>
+        <div id="frameworkPills" style="margin-bottom:1.5rem"></div>
+        <div class="grid-4" id="scoreCards" style="margin-bottom:2rem"></div>
+
+        <hr class="divider">
+        <div class="section-label">Layer 2: Company Resource Readiness</div>
+        <div class="grid-4" id="readinessCards"></div>
+        <div id="readinessNote" style="margin-top:1rem;padding:1rem;background:var(--navy2);border:1px solid var(--navy3);border-radius:8px;font-size:.875rem;color:var(--slate)"></div>
+
+        <hr class="divider">
+        <div class="section-label">Layer 3: Identified Gaps & Vulnerabilities</div>
+        <div id="gapList" style="margin-bottom:2rem"></div>
+        
+        <div style="text-align:center;display:flex;gap:1rem;justify-content:center">
+          <button class="btn btn-outline" style="padding:1rem 2rem" onclick="downloadPDF()">📥 Download PDF Audit Certificate</button>
+          <a href="/remediation.html" class="btn btn-primary" style="padding:1rem 2rem">🛠️ Go to Remediation Portal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <strong style="color:var(--gold)">Atlas AI Enterprise</strong> · Corporate Governance Intelligence Index
+</footer>
+
+<script>
+const API = window.location.origin + "/api";
+
+async function getSHA256(text) {
+  const msgBuffer = new TextEncoder().encode(text);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function pill(score, label) {
+  if(score>=45) return `<span class="pill pill-pass">✓ Passed · ${label}</span>`;
+  if(score>=20) return `<span class="pill pill-partial">~ Partial · ${label}</span>`;
+  return `<span class="pill pill-fail">✗ Failed · ${label}</span>`;
+}
+
+function scoreCard(val, label, fw) {
+  const color = val<30?"#ef4444":val<60?"#f59e0b":"#10b981";
+  return `<div class="score-card">
+    <div class="score-num" style="color:${color}">${Math.round(val)}<span style="font-size:1.2rem;color:#475569">%</span></div>
+    <div class="score-label">${label}</div>
+    <div class="score-fw">${fw}</div>
+    <div class="score-bar"><div class="score-bar-fill" style="width:${val}%;background:${color}"></div></div>
+  </div>`;
+}
+
+async function runAnalysis() {
+  if (!window.currentUser) {
+    if (confirm("You are currently browsing as a guest. To audit company policies, you must log in or register. Would you like to go to the login page now?")) {
+      window.location.href = "/login.html";
+    }
+    return;
+  }
+  const text = document.getElementById("policyText").value;
+  if(!text.trim()){alert("Please enter policy text.");return;}
+  document.getElementById("loading").style.display="block";
+  document.getElementById("results").style.display="none";
+  try {
+    const res = await fetch(`${API}/analyze`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      policy_text:text,
+      industry:document.getElementById("industry").value,
+      benchmark:document.getElementById("benchmark").value,
+      entity_name:document.getElementById("entityName").value
+    })});
+    const d = await res.json();
+    if(d.error){alert("Error: "+d.error);return;}
+    
+    // Store in localStorage
+    localStorage.setItem("lastAudit", JSON.stringify(d));
+    const caps = [+document.getElementById("capEcon").value,+document.getElementById("capComp").value,+document.getElementById("capTal").value,+document.getElementById("capGov").value];
+    const avgReady = caps.reduce((a,b)=>a+b,0)/4;
+    localStorage.setItem("avgReady", avgReady);
+
+    // Cryptographic signature
+    const hash = await getSHA256(text);
+    document.getElementById("policyHash").textContent = "0x" + hash;
+    document.getElementById("auditTimestamp").textContent = new Date().toLocaleString();
+
+    const sc = d.framework_scores;
+
+    // Layer 1
+    document.getElementById("frameworkPills").innerHTML =
+      pill(sc.iso_42001,"ISO/IEC 42001")+
+      pill(sc.eu_enterprise,"EU AI Act")+
+      pill(sc.nist_rmf,"NIST AI RMF 1.0")+
+      pill(sc.human_centric,"Umeå Human-Centric")+
+      pill(sc.sovereignty,"Data Residency");
+    document.getElementById("scoreCards").innerHTML =
+      scoreCard(sc.iso_42001,"ISO 42001 Score","Management System")+
+      scoreCard(sc.eu_enterprise,"EU AI Act","Enterprise compliance")+
+      scoreCard(sc.nist_rmf,"NIST AI RMF","Risk mitigation")+
+      scoreCard(sc.human_centric,"Human-Centric","Employee dignity");
+
+    // Layer 2
+    const capLabels=[["Compliance Budget",caps[0]],["Internal Tech Talent",caps[1]],["Hosting Sovereignty",caps[2]],["Legal/Team Integrity",caps[3]]];
+    document.getElementById("readinessCards").innerHTML = capLabels.map(([l,v])=>scoreCard(v,l,"Capability")).join("");
+    document.getElementById("readinessNote").innerHTML = `<strong>Overall Capability: ${avgReady.toFixed(0)}%</strong> — ${avgReady>=75?"✅ High Operational Capacity":avgReady>=40?"⚠️ Moderate Capacity":"🔴 Low Capacity"}.`;
+
+    // Layer 3
+    const gaps = d.gaps||[];
+    document.getElementById("gapList").innerHTML = gaps.length ? gaps.map(g=>{
+      let rem = g.remediation;
+      if(avgReady<50) rem = "[Low Capability Pathway] Rely on third-party libraries first. "+rem;
+      return `<div class="gap-item ${g.severity}">
+        <div class="gap-sev">${g.severity} Severity</div>
+        <div class="gap-name">${g.name}</div>
+        <div class="gap-desc">${g.description}</div>
+        <div class="gap-rem">→ ${rem}</div>
+      </div>`;
+    }).join("") : `<div style="color:var(--green);padding:1.5rem;text-align:center;font-weight:700">✅ No critical gaps found. Policy is perfectly aligned.</div>`;
+
+    document.getElementById("loading").style.display="none";
+    document.getElementById("results").style.display="block";
+    document.getElementById("results").scrollIntoView({behavior:"smooth"});
+  } catch(e) {
+    document.getElementById("loading").style.display="none";
+    alert("Connection error. Ensure the API server is running.");
+  }
+}
+
+async function downloadPDF() {
+  if (!window.currentUser) {
+    if (confirm("To download formal GRC compliance PDF reports, you must log in or register. Would you like to go to the login page now?")) {
+      window.location.href = "/login.html";
+    }
+    return;
+  }
+  const text = document.getElementById("policyText").value;
+  const entity = document.getElementById("entityName").value;
+  const ind = document.getElementById("industry").value;
+  const bench = document.getElementById("benchmark").value;
+  
+  try {
+    const res = await fetch(`${API}/report/download`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        policy_text: text,
+        entity_name: entity,
+        industry: ind,
+        benchmark: bench
+      })
+    });
+    
+    if(!res.ok) {
+      alert("Failed to generate PDF.");
+      return;
+    }
+    
+    const blob = await res.blob();
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${entity.toLowerCase().replace(/ /g, "_")}_compliance_report.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  } catch(e) {
+    alert("Error downloading PDF: " + e);
+  }
+}
+
+// AuthLoaded hook — handles both authenticated and guest (null) users
+window.addEventListener("AuthLoaded", (e) => {
+  const user = e.detail;
+  if (user) {
+    document.getElementById("navOrg").textContent = user.org_id;
+    document.getElementById("navOrg").style.display = "inline-block";
+    document.getElementById("navLogout").style.display = "inline-block";
+  }
+});
+
+async function handleLogout(e) {
+  e.preventDefault();
+  if (confirm("Are you sure you want to sign out?")) {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = "/login.html";
+  }
+}
+</script>
+</body>
+</html>
